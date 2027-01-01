@@ -128,50 +128,71 @@ if('serviceWorker'in navigator)window.addEventListener('load',()=>{initSiteMap()
 
 <script>
 (function(){
-  function gpsFromButton(){
-    var status=document.getElementById('status');
-    function say(message){if(status)status.textContent=message;}
-    if(!navigator.geolocation){say('La géolocalisation n’est pas disponible dans ce navigateur. Ouvre AstroMétéo dans Safari.');return;}
-    if(!window.isSecureContext){say('La localisation nécessite une adresse HTTPS.');return;}
+  function el(id){return document.getElementById(id)}
+  function say(t){if(el('status'))el('status').textContent=t}
+  function jd(d){return d.getTime()/86400000+2440587.5}
+  function lunar(d){
+    var phase=((jd(d)-2451550.1)/29.530588853%1+1)%1;
+    var illum=(1-Math.cos(2*Math.PI*phase))/2;
+    var name=phase<.03||phase>.97?'Nouvelle Lune':phase<.22?'Premier croissant':phase<.28?'Premier quartier':phase<.47?'Gibbeuse croissante':phase<.53?'Pleine Lune':phase<.72?'Gibbeuse décroissante':phase<.78?'Dernier quartier':'Dernier croissant';
+    return {name:name,illum:illum};
+  }
+  function solarEvent(date,lat,lon,altitude,isRise){
+    var rad=Math.PI/180,day=Math.floor((Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())-Date.UTC(date.getFullYear(),0,0))/86400000);
+    var lngHour=lon/15,t=day+((isRise?6:18)-lngHour)/24,M=.9856*t-3.289;
+    var L=(M+1.916*Math.sin(M*rad)+.020*Math.sin(2*M*rad)+282.634)%360;if(L<0)L+=360;
+    var RA=Math.atan(.91764*Math.tan(L*rad))/rad;if(RA<0)RA+=360;
+    RA+=(Math.floor(L/90)*90-Math.floor(RA/90)*90);RA/=15;
+    var sinDec=.39782*Math.sin(L*rad),cosDec=Math.cos(Math.asin(sinDec));
+    var cosH=(Math.sin(altitude*rad)-sinDec*Math.sin(lat*rad))/(cosDec*Math.cos(lat*rad));
+    if(cosH>1||cosH< -1)return null;
+    var H=(isRise?360-Math.acos(cosH)/rad:Math.acos(cosH)/rad)/15;
+    var T=H+RA-.06571*t-6.622,UT=(T-lngHour+24)%24;
+    var out=new Date(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())+UT*3600000);
+    return out;
+  }
+  function fmtTime(d){return d?d.toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Brussels'}):'Pas de nuit astronomique'}
+  function updateAstronomy(lat,lon){
+    var m=lunar(new Date());if(el('moon'))el('moon').textContent=m.name;if(el('moonAlt'))el('moonAlt').textContent=Math.round(m.illum*100)+' % éclairée';
+    var now=new Date(),tomorrow=new Date(now.getTime()+86400000);
+    if(el('sunset'))el('sunset').textContent=fmtTime(solarEvent(now,lat,lon,-.833,false));
+    if(el('dark'))el('dark').textContent=fmtTime(solarEvent(now,lat,lon,-18,false));
+    if(el('dawn'))el('dawn').textContent=fmtTime(solarEvent(tomorrow,lat,lon,-18,true));
+  }
+  function updateTargets(lat,lon){
+    var box=el('targets');if(!box)return;
+    var objects=[['M42','Grande nébuleuse d’Orion',83.822,-5.391,'Nébuleuse en émission','Draco SHO · Seestar S50'],['NGC 2237','Nébuleuse de la Rosette',98,5,'Nébuleuse en émission','Draco SHO · Seestar S50'],['M45','Pléiades',56.75,24.117,'Amas ouvert','Seestar S50'],['M31','Galaxie d’Andromède',10.685,41.269,'Galaxie','Seestar S50'],['M33','Galaxie du Triangle',23.462,30.66,'Galaxie','Seestar S50'],['M1','Nébuleuse du Crabe',83.633,22.017,'Reste de supernova','Seestar S50'],['NGC 7000','Nébuleuse Amérique du Nord',314,44.33,'Nébuleuse en émission','Draco SHO · Seestar S50'],['IC 1396','Nébuleuse de la Trompe d’Éléphant',324,57.5,'Nébuleuse en émission','Draco SHO · Seestar S50']];
+    var d=new Date(),lst=(280.46061837+360.98564736629*(jd(d)-2451545)+lon)%360,phi=lat*Math.PI/180;
+    var html=objects.map(function(o){var H=((lst-o[2]+540)%360-180)*Math.PI/180,dec=o[3]*Math.PI/180,alt=Math.asin(Math.sin(phi)*Math.sin(dec)+Math.cos(phi)*Math.cos(dec)*Math.cos(H))*180/Math.PI;var az=(Math.atan2(Math.sin(H),Math.cos(H)*Math.sin(phi)-Math.tan(dec)*Math.cos(phi))*180/Math.PI+180+360)%360;return {o:o,alt:alt,az:az}}).sort(function(a,b){return b.alt-a.alt}).map(function(x){var q=x.alt<0?'Sous l’horizon':x.alt<20?'Très basse':x.alt<35?'Moyenne':'Bonne hauteur';return '<div class="target"><strong>'+x.o[0]+' — '+x.o[1]+'</strong><small>'+x.o[4]+' · '+x.o[5]+'</small><div class="metric"><span>Hauteur actuelle</span><strong>'+Math.round(x.alt)+'° · '+q+'</strong></div><div class="metric"><span>Azimut</span><strong>'+Math.round(x.az)+'°</strong></div></div>'}).join('');
+    box.innerHTML=html;
+  }
+  function updateMap(lat,lon){
+    var map=el('lightMap');if(!map)return;
+    if(window.L){
+      try{if(!window.__astroMap){window.__astroMap=L.map(map).setView([lat,lon],9);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(window.__astroMap);L.marker([lat,lon]).addTo(window.__astroMap).bindPopup('Position GPS').openPopup()}else{window.__astroMap.setView([lat,lon],9)}setTimeout(function(){window.__astroMap.invalidateSize()},250);return}catch(e){}
+    }
+    map.innerHTML='<iframe title="Carte OpenStreetMap" width="100%" height="100%" style="border:0" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox='+(lon-.12)+'%2C'+(lat-.08)+'%2C'+(lon+.12)+'%2C'+(lat+.08)+'&layer=mapnik&marker='+lat+'%2C'+lon+'"></iframe>';
+  }
+  function loadWeather(lat,lon){
+    var url='https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&hourly=temperature_2m,relative_humidity_2m,dew_point_2m,precipitation,cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,wind_speed_10m,wind_gusts_10m&forecast_days=2&timezone=Europe%2FBrussels';
+    fetch(url).then(function(r){if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(function(j){var h=j.hourly,idx=h.time.findIndex(function(t){return new Date(t).getTime()>=Date.now()});if(idx<0)idx=0;function v(k){return h[k]&&h[k][idx]!=null?h[k][idx]:null}function put(id,x){if(el(id))el(id).textContent=x}function n(k,u){return v(k)==null?'—':Math.round(v(k))+u}
+      put('cloud',n('cloud_cover','%'));put('cloudDetail','Couverture nuageuse prévue');put('temp',n('temperature_2m',' °C'));put('wind',n('wind_speed_10m',' km/h'));put('gust','Rafales '+n('wind_gusts_10m',' km/h'));put('humidity',n('relative_humidity_2m','%'));put('dew','Rosée '+n('dew_point_2m',' °C'));put('rain',v('precipitation')==null?'—':Number(v('precipitation')).toFixed(1)+' mm');put('low',n('cloud_cover_low','%'));put('mid',n('cloud_cover_mid','%'));put('high',n('cloud_cover_high','%'));
+      say('Météo actualisée · '+new Date(h.time[idx]).toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'}));
+    }).catch(function(e){say('GPS OK · météo indisponible : '+e.message)});
+  }
+  function gps(){
+    if(!navigator.geolocation){say('Géolocalisation indisponible dans ce navigateur.');return}
     say('Recherche de ta position GPS…');
     navigator.geolocation.getCurrentPosition(function(p){
       var lat=p.coords.latitude,lon=p.coords.longitude;
-      var latField=document.getElementById('lat'),lonField=document.getElementById('lon');
-      if(latField)latField.value=lat.toFixed(6);
-      if(lonField)lonField.value=lon.toFixed(6);
-      var place=document.getElementById('placeLine');
-      if(place)place.textContent='Position GPS · '+lat.toFixed(3)+', '+lon.toFixed(3);
-      say('Position GPS trouvée. Chargement des prévisions météo…');
-      var url='https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&hourly=temperature_2m,relative_humidity_2m,dew_point_2m,precipitation,cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,wind_speed_10m,wind_gusts_10m&forecast_days=2&timezone=auto';
-      fetch(url).then(function(response){if(!response.ok)throw new Error('Réponse météo HTTP '+response.status);return response.json()}).then(function(data){
-        var h=data.hourly;if(!h||!h.time||!h.time.length)throw new Error('Données météo vides');
-        var now=Date.now(),idx=h.time.findIndex(function(t){return new Date(t).getTime()>=now});if(idx<0)idx=0;
-        function val(k){return h[k]&&h[k][idx]!=null?h[k][idx]:null}
-        function put(id,value){var el=document.getElementById(id);if(el)el.textContent=value}
-        function rounded(k,unit){var v=val(k);return v==null?'—':Math.round(v)+unit}
-        put('cloud',rounded('cloud_cover','%'));put('cloudDetail','Couverture nuageuse prévue');
-        put('temp',rounded('temperature_2m',' °C'));put('wind',rounded('wind_speed_10m',' km/h'));
-        put('gust','Rafales '+rounded('wind_gusts_10m',' km/h'));put('humidity',rounded('relative_humidity_2m','%'));
-        put('dew','Rosée '+rounded('dew_point_2m',' °C'));
-        var rain=val('precipitation');put('rain',rain==null?'—':Number(rain).toFixed(1)+' mm');
-        put('low',rounded('cloud_cover_low','%'));put('mid',rounded('cloud_cover_mid','%'));put('high',rounded('cloud_cover_high','%'));
-        var d=new Date(h.time[idx]);put('status','Météo actualisée · '+d.toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'}));
-      }).catch(function(error){say('GPS OK, mais météo indisponible : '+error.message);});
-      try{
-        var dateNow=new Date();
-        if(typeof moonInfo==='function'){var moon=moonInfo(dateNow);var moonEl=document.getElementById('moon'),moonAltEl=document.getElementById('moonAlt');if(moonEl)moonEl.textContent=moon.name;if(moonAltEl)moonAltEl.textContent=Math.round(moon.illum*100)+' % éclairée';}
-        if(typeof sunTimes==='function'){var tonight=sunTimes(dateNow,lat,lon),tomorrow=sunTimes(new Date(dateNow.getTime()+86400000),lat,lon);function timeText(x){return x?new Date(x).toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'}):'Non calculé';}var sunsetEl=document.getElementById('sunset'),darkEl=document.getElementById('dark'),dawnEl=document.getElementById('dawn');if(sunsetEl)sunsetEl.textContent=timeText(tonight.set);if(darkEl)darkEl.textContent=timeText(tonight.dark);if(dawnEl)dawnEl.textContent=timeText(tomorrow.dawn);}
-        if(typeof renderTargets==='function')renderTargets();
-      }catch(error){say('GPS OK, mais calcul astronomique : '+error.message);}
-      if(typeof applyPosition==='function'){try{applyPosition(lat,lon,'Position GPS')}catch(error){say('GPS OK, erreur du tableau de bord : '+error.message);}}
-    },function(e){
-      var msg=e.code===1?'Autorisation GPS refusée. Vérifie les réglages de localisation de Safari.':e.code===2?'Position GPS indisponible.':e.code===3?'Le GPS ne répond pas assez vite. Réessaie.':'Erreur GPS : '+(e.message||'inconnue');
-      say(msg+' (code '+e.code+')');
-    },{enableHighAccuracy:true,maximumAge:0,timeout:30000});
+      if(el('placeLine'))el('placeLine').textContent='Position GPS · '+lat.toFixed(3)+', '+lon.toFixed(3);
+      if(el('lat'))el('lat').value=lat.toFixed(6);if(el('lon'))el('lon').value=lon.toFixed(6);
+      try{updateAstronomy(lat,lon);updateTargets(lat,lon);updateMap(lat,lon)}catch(e){say('GPS OK · calcul : '+e.message)}
+      loadWeather(lat,lon);
+    },function(e){say('Erreur GPS (code '+e.code+') : '+e.message)},{enableHighAccuracy:true,maximumAge:60000,timeout:30000});
   }
-  var locate=document.getElementById('locate'),mapGps=document.getElementById('mapGps');
-  if(locate)locate.addEventListener('click',gpsFromButton);
-  if(mapGps)mapGps.addEventListener('click',gpsFromButton);
+  if(el('locate'))el('locate').addEventListener('click',gps);
+  if(el('mapGps'))el('mapGps').addEventListener('click',gps);
 })();
 </script>
 </body></html>

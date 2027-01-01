@@ -185,7 +185,7 @@ if('serviceWorker'in navigator)window.addEventListener('load',()=>{initSiteMap()
     say('Recherche de ta position GPS…');
     navigator.geolocation.getCurrentPosition(function(p){
       var lat=p.coords.latitude,lon=p.coords.longitude;
-      if(el('placeLine'))el('placeLine').textContent='Position GPS · '+lat.toFixed(3)+', '+lon.toFixed(3);
+      try{if(typeof applyPosition==='function')applyPosition(lat,lon,'Position GPS')}catch(e){}\n      if(el('placeLine'))el('placeLine').textContent='Position GPS · '+lat.toFixed(3)+', '+lon.toFixed(3);
       if(el('lat'))el('lat').value=lat.toFixed(6);if(el('lon'))el('lon').value=lon.toFixed(6);
       try{updateAstronomy(lat,lon);updateTargets(lat,lon);updateMap(lat,lon)}catch(e){say('GPS OK · calcul : '+e.message)}
       loadWeather(lat,lon);

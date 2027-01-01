@@ -157,6 +157,12 @@ if('serviceWorker'in navigator)window.addEventListener('load',()=>{initSiteMap()
         put('low',rounded('cloud_cover_low','%'));put('mid',rounded('cloud_cover_mid','%'));put('high',rounded('cloud_cover_high','%'));
         var d=new Date(h.time[idx]);put('status','Météo actualisée · '+d.toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'}));
       }).catch(function(error){say('GPS OK, mais météo indisponible : '+error.message);});
+      try{
+        var dateNow=new Date();
+        if(typeof moonInfo==='function'){var moon=moonInfo(dateNow);var moonEl=document.getElementById('moon'),moonAltEl=document.getElementById('moonAlt');if(moonEl)moonEl.textContent=moon.name;if(moonAltEl)moonAltEl.textContent=Math.round(moon.illum*100)+' % éclairée';}
+        if(typeof sunTimes==='function'){var tonight=sunTimes(dateNow,lat,lon),tomorrow=sunTimes(new Date(dateNow.getTime()+86400000),lat,lon);function timeText(x){return x?new Date(x).toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'}):'Non calculé';}var sunsetEl=document.getElementById('sunset'),darkEl=document.getElementById('dark'),dawnEl=document.getElementById('dawn');if(sunsetEl)sunsetEl.textContent=timeText(tonight.set);if(darkEl)darkEl.textContent=timeText(tonight.dark);if(dawnEl)dawnEl.textContent=timeText(tomorrow.dawn);}
+        if(typeof renderTargets==='function')renderTargets();
+      }catch(error){say('GPS OK, mais calcul astronomique : '+error.message);}
       if(typeof applyPosition==='function'){try{applyPosition(lat,lon,'Position GPS')}catch(error){say('GPS OK, erreur du tableau de bord : '+error.message);}}
     },function(e){
       var msg=e.code===1?'Autorisation GPS refusée. Vérifie les réglages de localisation de Safari.':e.code===2?'Position GPS indisponible.':e.code===3?'Le GPS ne répond pas assez vite. Réessaie.':'Erreur GPS : '+(e.message||'inconnue');

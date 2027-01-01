@@ -1,4 +1,4 @@
-const CACHE='astrometeo-v06';
+const CACHE='astrometeo-v07';
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(['./','./index.html','./manifest.webmanifest']);await self.skipWaiting()})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(key=>key.startsWith('astrometeo-')&&key!==CACHE).map(key=>caches.delete(key)));await self.clients.claim()})()));
 self.addEventListener('fetch',event=>{if(event.request.method!=='GET'||new URL(event.request.url).origin!==self.location.origin)return;event.respondWith((async()=>{if(event.request.mode==='navigate'){try{const fresh=await fetch(event.request);const cache=await caches.open(CACHE);cache.put('./index.html',fresh.clone());return fresh}catch(error){return (await caches.match('./index.html'))||Response.error()}}const cached=await caches.match(event.request);if(cached)return cached;return fetch(event.request)})())});

@@ -139,8 +139,25 @@ if('serviceWorker'in navigator)window.addEventListener('load',()=>{initSiteMap()
       var latField=document.getElementById('lat'),lonField=document.getElementById('lon');
       if(latField)latField.value=lat.toFixed(6);
       if(lonField)lonField.value=lon.toFixed(6);
-      say('Position GPS trouvée (précision ±'+Math.round(p.coords.accuracy)+' m).');
-      if(typeof applyPosition==='function')applyPosition(lat,lon,'Position GPS');
+      var place=document.getElementById('placeLine');
+      if(place)place.textContent='Position GPS · '+lat.toFixed(3)+', '+lon.toFixed(3);
+      say('Position GPS trouvée. Chargement des prévisions météo…');
+      var url='https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&hourly=temperature_2m,relative_humidity_2m,dew_point_2m,precipitation,cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,wind_speed_10m,wind_gusts_10m&forecast_days=2&timezone=auto';
+      fetch(url).then(function(response){if(!response.ok)throw new Error('Réponse météo HTTP '+response.status);return response.json()}).then(function(data){
+        var h=data.hourly;if(!h||!h.time||!h.time.length)throw new Error('Données météo vides');
+        var now=Date.now(),idx=h.time.findIndex(function(t){return new Date(t).getTime()>=now});if(idx<0)idx=0;
+        function val(k){return h[k]&&h[k][idx]!=null?h[k][idx]:null}
+        function put(id,value){var el=document.getElementById(id);if(el)el.textContent=value}
+        function rounded(k,unit){var v=val(k);return v==null?'—':Math.round(v)+unit}
+        put('cloud',rounded('cloud_cover','%'));put('cloudDetail','Couverture nuageuse prévue');
+        put('temp',rounded('temperature_2m',' °C'));put('wind',rounded('wind_speed_10m',' km/h'));
+        put('gust','Rafales '+rounded('wind_gusts_10m',' km/h'));put('humidity',rounded('relative_humidity_2m','%'));
+        put('dew','Rosée '+rounded('dew_point_2m',' °C'));
+        var rain=val('precipitation');put('rain',rain==null?'—':Number(rain).toFixed(1)+' mm');
+        put('low',rounded('cloud_cover_low','%'));put('mid',rounded('cloud_cover_mid','%'));put('high',rounded('cloud_cover_high','%'));
+        var d=new Date(h.time[idx]);put('status','Météo actualisée · '+d.toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'}));
+      }).catch(function(error){say('GPS OK, mais météo indisponible : '+error.message);});
+      if(typeof applyPosition==='function'){try{applyPosition(lat,lon,'Position GPS')}catch(error){say('GPS OK, erreur du tableau de bord : '+error.message);}}
     },function(e){
       var msg=e.code===1?'Autorisation GPS refusée. Vérifie les réglages de localisation de Safari.':e.code===2?'Position GPS indisponible.':e.code===3?'Le GPS ne répond pas assez vite. Réessaie.':'Erreur GPS : '+(e.message||'inconnue');
       say(msg+' (code '+e.code+')');

@@ -52,13 +52,13 @@ input,select{width:100%;background:#101a37;border:1px solid rgba(144,174,229,.4)
 .section{margin:17px 0 8px!important;padding:8px 10px!important;font-size:14px!important}
 @media(min-width:621px){.observatory-strip{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:390px){.observatory-strip article{min-height:68px!important;padding:7px!important}.observatory-strip small{display:none!important}.hero button{font-size:11px!important}.decision-meta span{font-size:8px!important}}
-footer{text-align:center;color:#99a8ca;font-size:11px;padding:25px 0}
+.moon-visual{background:transparent!important;box-shadow:none!important;overflow:visible!important}.moon-disc{width:74px!important;height:74px!important;border-radius:50%!important;background:transparent!important;box-shadow:0 0 24px rgba(222,224,255,.2)!important;overflow:visible!important}.moon-disc:after{display:none!important}.moon-disc svg{display:block;width:100%;height:100%;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}@media(max-width:620px){.moon-visual{flex-basis:60px!important;height:60px!important}.moon-disc{width:60px!important;height:60px!important}}footer{text-align:center;color:#99a8ca;font-size:11px;padding:25px 0}
 @media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.wide{grid-column:span 3}.hero{padding:24px}}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
-<header><div><h1>✨ AstroMétéo</h1><p>Ton poste de pilotage pour les nuits d’observation</p></div><span class="pill">BÊTA · 0.4</span></header>
+<header><div><h1>✨ AstroMétéo</h1><p>Ton poste de pilotage pour les nuits d’observation</p></div><span class="pill">BÊTA · 0.5</span></header>
 <div class="astro-banner" aria-hidden="true">
 <svg viewBox="0 0 1200 330" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -190,7 +190,26 @@ const fmt=(v,u='')=>v==null?'—':Math.round(v)+u;
 function setStatus(s){$('status').textContent=s}
 function dateAt(s){return s?new Date(s).toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'}):'—'}
 function julian(d){return d.getTime()/86400000+2440587.5}
-function moonInfo(d){const syn=29.530588853,phase=((julian(d)-2451550.1)/syn%1+1)%1,illum=(1-Math.cos(2*Math.PI*phase))/2;let name=phase<.03||phase>.97?'Nouvelle Lune':phase<.22?'Premier croissant':phase<.28?'Premier quartier':phase<.47?'Gibbeuse croissante':phase<.53?'Pleine Lune':phase<.72?'Gibbeuse décroissante':phase<.78?'Dernier quartier':'Dernier croissant';return {name,illum}}
+function moonInfo(d){const syn=29.530588853,phase=((julian(d)-2451550.1)/syn%1+1)%1,illum=(1-Math.cos(2*Math.PI*phase))/2;let name=phase<.03||phase>.97?'Nouvelle Lune':phase<.22?'Premier croissant':phase<.28?'Premier quartier':phase<.47?'Gibbeuse croissante':phase<.53?'Pleine Lune':phase<.72?'Gibbeuse décroissante':phase<.78?'Dernier quartier':'Dernier croissant';return {name,illum,phase}}
+function renderMoonPhase(data){
+ const host=document.querySelector('.moon-disc');if(!host||!data)return;
+ const phase=data.phase, waxing=phase<.5;
+ const k=Math.cos(2*Math.PI*phase);
+ const points=[];
+ // Terminator ellipse sampled from north to south; illuminated limb is right while waxing, left while waning.
+ for(let i=0;i<=40;i++){const y=-1+2*i/40;const x=(waxing?1:-1)*k*Math.sqrt(Math.max(0,1-y*y));points.push([50+45*x,50+45*y]);}
+ let path='';
+ if(waxing){
+  path='M 50 5 A 45 45 0 0 1 50 95';
+  for(let i=40;i>=0;i--)path+=' L '+points[i][0].toFixed(2)+' '+points[i][1].toFixed(2);
+  path+=' Z';
+ }else{
+  path='M 50 5 A 45 45 0 0 0 50 95';
+  for(let i=40;i>=0;i--)path+=' L '+points[i][0].toFixed(2)+' '+points[i][1].toFixed(2);
+  path+=' Z';
+ }
+ host.innerHTML='<svg viewBox="0 0 100 100" role="img" aria-label="Lune '+data.name.toLowerCase()+'" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="lunarSurface" cx="32%" cy="27%"><stop stop-color="#fff9df"/><stop offset=".62" stop-color="#d9d9c8"/><stop offset="1" stop-color="#9da8ba"/></radialGradient><clipPath id="lunarClip"><circle cx="50" cy="50" r="45"/></clipPath></defs><circle cx="50" cy="50" r="45" fill="#17213b"/><path d="'+path+'" fill="url(#lunarSurface)" clip-path="url(#lunarClip)"/><g fill="#8b8d88" opacity=".28"><circle cx="30" cy="34" r="5"/><circle cx="61" cy="26" r="3.5"/><circle cx="65" cy="61" r="6"/><circle cx="38" cy="70" r="3"/></g><circle cx="50" cy="50" r="45" fill="none" stroke="#d8e1f3" stroke-opacity=".5" stroke-width="1.5"/></svg>';
+}
 function moonEquatorial(d){
  const days=julian(d)-2451543.5,rad=Math.PI/180;
  const N=(125.1228-.0529538083*days)*rad,i=5.1454*rad,w=(318.0634+.1643573223*days)*rad;
@@ -400,6 +419,7 @@ if('serviceWorker'in navigator)window.addEventListener('load',()=>{initSiteMap()
           var moonName=document.getElementById('moon'),moonLight=document.getElementById('moonAlt');
           if(moonName)moonName.textContent=moonData.name;
           if(moonLight)moonLight.textContent=Math.round(moonData.illum*100)+' % éclairée';
+          renderMoonPhase(moonData);
         }
         if(typeof sunTimes==='function'){
           var tonight=sunTimes(dateNow,lat,lon);

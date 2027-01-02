@@ -121,6 +121,80 @@ button.secondary{background:linear-gradient(135deg,rgba(104,93,177,.32),rgba(35,
 .dashboard-top .decision{margin-bottom:12px!important}
 @media(min-width:760px){.dashboard-top{grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}.dashboard-top .hero{grid-column:1;grid-row:1}.dashboard-top .observatory-strip{grid-column:2;grid-row:1;align-self:stretch;margin:8px 0 10px!important;grid-template-columns:1fr!important}.dashboard-top .decision{grid-column:1/-1;grid-row:2}.observatory-strip article{min-height:0}}
 
+
+/* ASTROMETEO — mise en page fidèle à la maquette de référence */
+:root{--bg:#050a1d;--cyan:#51dfff;--pink:#ff58a6;--gold:#ffdc79}
+body{background:radial-gradient(ellipse at 48% 0%,rgba(93,55,158,.22),transparent 30%),linear-gradient(180deg,#05091c,#07132d 55%,#05091b)}
+header{max-width:1180px;margin:auto;padding:20px 24px 12px;background:transparent;border:0}
+header h1{font-size:clamp(30px,4vw,46px)}
+header p{font-size:15px}
+.astro-banner{height:clamp(180px,23vw,285px)!important;max-width:1180px;margin:0 auto 0!important;border-radius:0!important;border-top:1px solid rgba(99,190,255,.2);border-bottom:1px solid rgba(99,190,255,.45)!important}
+.astro-banner svg{filter:saturate(1.45) contrast(1.12)}
+.banner-caption{left:clamp(20px,4vw,42px)!important;bottom:15px!important;font-size:clamp(14px,1.8vw,20px)!important;letter-spacing:3px!important}
+.astro-nav{max-width:1180px;margin:0 auto 16px!important;border-radius:0 0 20px 20px!important;padding:9px 12px!important;background:rgba(3,9,27,.96)!important;border:1px solid rgba(72,171,255,.48)!important}
+.astro-nav a{font-size:clamp(20px,2.1vw,27px)!important;padding:9px 4px!important}
+.astro-nav a span{font-size:clamp(11px,1.15vw,14px)!important;margin-top:5px}
+main{max-width:1180px!important;padding:0 18px 48px!important}
+.dashboard-top{display:grid!important;grid-template-columns:1.15fr .85fr!important;gap:14px!important;align-items:stretch!important;margin:0 0 14px!important}
+.dashboard-top>.hero,.dashboard-top>.decision{margin:0!important;min-height:0!important;height:100%;padding:20px!important}
+.dashboard-top .hero{background:linear-gradient(135deg,rgba(8,38,78,.97),rgba(12,48,80,.92) 58%,rgba(18,30,70,.97))!important;border:1px solid #39caff!important}
+.dashboard-top .hero h2{font-size:clamp(22px,2.5vw,30px)!important}
+.dashboard-top .hero p{font-size:15px!important}
+.dashboard-top .decision{background:radial-gradient(circle at 85% 50%,rgba(255,60,140,.27),transparent 34%),linear-gradient(135deg,#25113c,#171a46 58%,#102d50)!important;border:1px solid #f04caa!important}
+.dashboard-top .decision h2{font-size:clamp(19px,2.1vw,25px)!important}
+.dashboard-top .decision p{font-size:14px!important}
+.decision-score{flex:0 0 88px;width:88px!important;height:88px!important}
+.observatory-strip{grid-template-columns:1fr 1fr!important;gap:14px!important;margin:0 0 14px!important}
+.observatory-strip article{min-height:130px!important;padding:15px!important;border-radius:18px!important;background-size:cover!important;position:relative;overflow:hidden}
+.observatory-strip article:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 85% 50%,rgba(223,70,201,.24),transparent 48%);pointer-events:none}
+.observatory-strip article>*{position:relative;z-index:1}
+.scope-art{width:125px!important;height:100px!important;flex-basis:125px!important;background:transparent!important}
+.scope-art svg{width:115px!important;height:90px!important;filter:drop-shadow(0 5px 12px rgba(0,0,0,.4))}
+.observatory-strip span{font-size:11px!important;letter-spacing:1.5px!important}
+.observatory-strip strong{font-size:21px!important}
+.observatory-strip small{font-size:13px!important}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important}
+.grid>.card{padding:16px!important;border-radius:18px!important}
+.grid>.card:not(.wide){min-height:126px}
+.grid>.card h3{font-size:14px!important}
+.grid>.card .big{font-size:clamp(25px,2.7vw,34px)!important}
+.grid>.moon-card{grid-column:1/-1!important;min-height:170px!important;display:grid!important;grid-template-columns:1.6fr 1fr!important;gap:20px!important;padding:18px 24px!important}
+.moon-visual{width:145px!important;height:145px!important;flex-basis:145px!important}
+.moon-disc{width:135px!important;height:135px!important}
+.moon-card:after{content:"POLLUTION LUMINEUSE\A Bortle à renseigner";white-space:pre-line;display:flex;align-items:center;justify-content:center;text-align:center;border-left:1px solid rgba(130,163,232,.28);font-size:17px;font-weight:700;color:#e4e9ff}
+#multiDayForecast{display:flex!important;overflow-x:auto!important;gap:10px!important;scroll-snap-type:x mandatory!important;padding:8px 2px 14px!important}
+#multiDayForecast>.card{flex:0 0 minmax(0,1fr);min-width:118px!important;scroll-snap-align:start}
+.forecast-card{border:1px solid rgba(255,100,150,.7)!important;border-radius:15px!important;text-align:center!important}
+.forecast-card.forecast-mid{border-color:rgba(255,204,82,.8)!important}
+.forecast-card.forecast-good{border-color:rgba(93,239,177,.85)!important}
+.section{font-size:19px!important;padding:12px 15px!important}
+@media(max-width:760px){
+ header{padding:17px 16px 10px}
+ .astro-banner{height:190px!important}
+ .astro-nav{overflow-x:auto!important;justify-content:flex-start!important;gap:3px!important}
+ .astro-nav a{flex:1 0 0!important;min-width:54px!important;font-size:19px!important}
+ .astro-nav a span{font-size:10px!important}
+ main{padding:0 12px 35px!important}
+ .dashboard-top{grid-template-columns:1fr!important;gap:10px!important}
+ .dashboard-top>.hero,.dashboard-top>.decision{padding:16px!important}
+ .dashboard-top .hero h2{font-size:22px!important}
+ .dashboard-top .decision h2{font-size:19px!important}
+ .observatory-strip{grid-template-columns:1fr 1fr!important;gap:8px!important}
+ .observatory-strip article{min-height:112px!important;padding:9px!important;gap:6px!important}
+ .scope-art{width:62px!important;height:65px!important;flex-basis:62px!important}
+ .scope-art svg{width:62px!important;height:60px!important}
+ .observatory-strip strong{font-size:15px!important}
+ .observatory-strip small{font-size:10px!important}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .grid>.card{padding:12px!important}
+ .grid>.moon-card{grid-template-columns:1fr!important;min-height:125px!important;gap:8px!important}
+ .moon-visual{width:75px!important;height:75px!important;flex-basis:75px!important}
+ .moon-disc{width:72px!important;height:72px!important}
+ .grid>.moon-card:after{display:none!important}
+ #multiDayForecast>.card{min-width:112px!important}
+}
+@media(min-width:761px){.astro-banner{margin-top:0!important}.astro-nav a{border-right:1px solid rgba(105,147,220,.16)}}
+
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
@@ -164,20 +238,14 @@ button.secondary{background:linear-gradient(135deg,rgba(104,93,177,.32),rgba(35,
  <a href="#outils">⚒ <span>Outils</span></a>
 </nav>
 <main id="accueil">
-<div class="dashboard-top"><section class="hero" id="accueil-intro"><div class="eyebrow">Ton assistant d’astrophotographie</div><h2 id="headline">Ta prochaine nuit mérite un bon plan.</h2><p id="placeLine">Site d’observation non défini — active la position GPS ou charge un site enregistré.</p><div class="actions"><button id="locate">📍 Utiliser ma position</button><button class="secondary" id="refresh">Actualiser la météo</button></div><div class="status" id="status" role="status"></div></section>
-<section class="observatory-strip" aria-label="Mon observatoire">
- <article class="observatory-instrument">
-  <div class="scope-art s50-art"><svg viewBox="0 0 90 72" aria-hidden="true"><rect x="18" y="13" width="48" height="43" rx="9" fill="#222b51" stroke="#9e8cff" stroke-width="2"/><rect x="27" y="20" width="30" height="28" rx="5" fill="#111a37" stroke="#74e6ef"/><circle cx="42" cy="34" r="7" fill="#75d9f3" opacity=".8"/><path d="M42 56v10M27 66h31" stroke="#a8b8e9" stroke-width="4" stroke-linecap="round"/></svg></div>
-  <div><span>INSTRUMENT POLYVALENT</span><strong>Seestar S50</strong><small>Nébuleuses · Galaxies · Amas</small></div>
- </article>
- <article class="observatory-instrument">
-  <div class="scope-art draco-art"><svg viewBox="0 0 100 72" aria-hidden="true"><path d="M14 25L72 14Q80 14 82 22L86 39Q87 46 79 48L20 58Q12 59 10 51L7 35Q6 28 14 25Z" fill="#d9e8f7" stroke="#9e8cff" stroke-width="2"/><path d="M21 29L70 20L76 42L24 51Z" fill="#23345d"/><circle cx="78" cy="31" r="9" fill="#6de5ee" opacity=".8"/><path d="M46 51L40 66M62 48L70 65M33 66h44" stroke="#aebfe8" stroke-width="4" stroke-linecap="round"/></svg></div>
-  <div><span>BANDE ÉTROITE SHO</span><strong>Draco SHO</strong><small>Hα · OIII · SII</small></div>
- </article>
-</section><section class="card wide decision" aria-live="polite"><div class="decision-top"><div><div class="eyebrow">DÉCISION POUR CE SOIR</div><h2 id="decisionTitle">En attente des prévisions</h2></div><div class="decision-score" id="decisionScore">—<small>/100</small></div></div><p id="decisionAdvice">La météo sera analysée pour déterminer si une session vaut la peine.</p><div class="decision-meta"><span id="decisionWindow">Meilleure fenêtre : —</span><span id="decisionConfidence">Fiabilité : à déterminer</span></div></section>
-</div></div>
-
-
+<div class="dashboard-top">
+<section class="hero" id="accueil-intro"><div class="eyebrow">TON ASSISTANT D’ASTROPHOTOGRAPHIE</div><h2 id="headline">Ta prochaine nuit mérite un bon plan.</h2><p id="placeLine">Site d’observation non défini — active la position GPS ou charge un site enregistré.</p><div class="actions"><button id="locate">📍 Utiliser ma position</button><button class="secondary" id="refresh">⟳ Actualiser la météo</button></div><div class="status" id="status" role="status"></div></section>
+<section class="card wide decision" aria-live="polite"><div class="decision-top"><div><div class="eyebrow">DÉCISION POUR CE SOIR</div><h2 id="decisionTitle">En attente des prévisions</h2></div><div class="decision-score" id="decisionScore">—<small>/100</small></div></div><p id="decisionAdvice">La météo sera analysée pour déterminer si une session vaut la peine.</p><div class="decision-meta"><span id="decisionWindow">Meilleure fenêtre : —</span><span id="decisionConfidence">Fiabilité : à déterminer</span></div></section>
+</div>
+<section class="observatory-strip" aria-label="Mes instruments">
+ <article class="observatory-instrument"><div class="scope-art s50-art"><svg viewBox="0 0 90 72" aria-hidden="true"><rect x="18" y="13" width="48" height="43" rx="9" fill="#222b51" stroke="#9e8cff" stroke-width="2"/><rect x="27" y="20" width="30" height="28" rx="5" fill="#111a37" stroke="#74e6ef"/><circle cx="42" cy="34" r="7" fill="#75d9f3" opacity=".8"/><path d="M42 56v10M27 66h31" stroke="#a8b8e9" stroke-width="4" stroke-linecap="round"/></svg></div><div><span>INSTRUMENT POLYVALENT</span><strong>Seestar S50</strong><small>Nébuleuses · Galaxies · Amas</small></div></article>
+ <article class="observatory-instrument"><div class="scope-art draco-art"><svg viewBox="0 0 100 72" aria-hidden="true"><path d="M14 25L72 14Q80 14 82 22L86 39Q87 46 79 48L20 58Q12 59 10 51L7 35Q6 28 14 25Z" fill="#d9e8f7" stroke="#9e8cff" stroke-width="2"/><path d="M21 29L70 20L76 42L24 51Z" fill="#23345d"/><circle cx="78" cy="31" r="9" fill="#6de5ee" opacity=".8"/><path d="M46 51L40 66M62 48L70 65M33 66h44" stroke="#aebfe8" stroke-width="4" stroke-linecap="round"/></svg></div><div><span>BANDE ÉTROITE SHO</span><strong>Draco SHO</strong><small>Hα · OIII · SII</small></div></article>
+</section>
 <div class="grid">
  <article class="card"><h3>NUAGES TOTAUX</h3><div class="big" id="cloud">—</div><div class="sub" id="cloudDetail">Prévision horaire</div></article>
  <article class="card"><h3>TEMPÉRATURE</h3><div class="big" id="temp">—</div><div class="sub" id="feels">Air extérieur</div></article>

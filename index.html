@@ -66,11 +66,49 @@ input,select{width:100%;background:#101a37;border:1px solid rgba(144,174,229,.4)
 @media(max-width:420px){.astro-banner{height:170px!important;background-position:58% 50%!important;margin:0!important;border-radius:0 0 20px 20px!important}}
 footer{text-align:center;color:#99a8ca;font-size:11px;padding:25px 0}
 @media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.wide{grid-column:span 3}.hero{padding:24px}}
+
+/* ASTROMETEO 1.4 — direction artistique immersive */
+:root{--bg:#070b20;--panel:#111a3b;--cyan:#62e8ff;--pink:#ff4fa3;--gold:#ffd978}
+body{background:radial-gradient(ellipse at 50% 5%,rgba(89,49,145,.24),transparent 34%),radial-gradient(ellipse at 95% 35%,rgba(0,177,225,.13),transparent 32%),linear-gradient(180deg,#080b22 0%,#09142e 52%,#080d24 100%)}
+header{position:relative;isolation:isolate;padding:22px 18px 17px;background:linear-gradient(110deg,rgba(34,20,75,.94),rgba(7,18,42,.96) 68%);border-bottom:1px solid rgba(115,170,255,.2)}
+header:after{content:"";position:absolute;z-index:-1;right:-12%;top:-90px;width:62%;height:220px;background:radial-gradient(ellipse,rgba(118,66,192,.25),transparent 68%);pointer-events:none}
+header h1{font-size:clamp(28px,6vw,38px);letter-spacing:-.7px}
+header p{font-size:13px;letter-spacing:.1px}
+.astro-banner{height:clamp(190px,31vw,265px)!important;background:linear-gradient(180deg,rgba(7,10,30,.05),rgba(7,10,30,.2)),radial-gradient(ellipse at 70% 25%,rgba(239,93,183,.55),transparent 30%),radial-gradient(ellipse at 32% 35%,rgba(76,84,199,.4),transparent 35%),linear-gradient(135deg,#0b1234,#1b1748 48%,#063b55)!important;border-bottom:1px solid rgba(103,173,255,.3)!important}
+.astro-banner:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(5,9,29,.12),transparent 60%),linear-gradient(0deg,rgba(5,9,29,.68),transparent 42%)}
+.astro-banner svg{filter:saturate(1.25) contrast(1.06)}
+.banner-caption{z-index:2!important;text-shadow:0 2px 14px #05091d,0 0 22px rgba(193,121,255,.5)!important}
+.astro-nav{background:rgba(5,10,29,.94)!important;border-color:rgba(107,163,255,.32)!important;box-shadow:0 10px 28px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.04)!important}
+.astro-nav a{font-size:20px!important;color:#c5d5ff!important}
+.astro-nav a.active{background:linear-gradient(145deg,rgba(255,193,93,.22),rgba(128,87,255,.2))!important;box-shadow:inset 0 0 0 1px rgba(255,213,122,.55),0 0 22px rgba(255,190,100,.12)!important;color:#ffe7a7!important}
+main{padding-left:14px;padding-right:14px}
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 80% 10%,rgba(97,74,191,.22),transparent 45%),linear-gradient(125deg,rgba(15,35,78,.98),rgba(13,54,83,.96) 58%,rgba(43,24,81,.98))!important;border:1px solid rgba(72,202,255,.65)!important;box-shadow:0 0 0 1px rgba(170,103,255,.14),0 12px 30px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.07)!important}
+.hero:before{content:"✦   ·       ✧      ·    ✦";position:absolute;right:13px;top:10px;color:rgba(226,205,255,.48);font-size:14px;letter-spacing:7px;pointer-events:none}
+.hero .eyebrow,.decision .eyebrow{letter-spacing:1.7px}
+.hero button{min-height:44px}
+.decision{background:radial-gradient(circle at 88% 40%,rgba(255,52,124,.3),transparent 26%),linear-gradient(125deg,rgba(65,19,65,.98),rgba(29,20,68,.98) 58%,rgba(11,47,77,.98))!important;border:1px solid rgba(255,83,151,.76)!important;box-shadow:0 0 26px rgba(255,54,129,.15),inset 0 1px rgba(255,255,255,.06)!important}
+.decision-score{border-color:#ff4f83!important;box-shadow:0 0 24px rgba(255,58,125,.3),inset 0 0 16px rgba(255,58,125,.15)!important}
+.card{background:linear-gradient(145deg,rgba(19,34,72,.98),rgba(12,22,53,.98))!important;border-color:rgba(84,166,255,.42)!important;box-shadow:0 8px 24px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.035)!important}
+.grid>.card:nth-child(3n+2):not(.wide){border-color:rgba(74,217,239,.5)!important}
+.grid>.card:nth-child(3n):not(.wide){border-color:rgba(173,112,255,.5)!important}
+.big{letter-spacing:-.5px}
+.observatory-strip article{background:radial-gradient(ellipse at 85% 50%,rgba(122,76,210,.18),transparent 50%),linear-gradient(135deg,#142650,#111733)!important;box-shadow:0 8px 22px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.06)!important}
+.scope-art{background:radial-gradient(circle,rgba(103,122,255,.28),rgba(7,15,40,.8))!important}
+.moon-card{background:radial-gradient(ellipse at 80% 90%,rgba(143,77,206,.2),transparent 50%),linear-gradient(135deg,#101d42,#21194d)!important}
+.moon-visual{background:radial-gradient(circle at 35% 25%,#8d9ab9,#18233f 65%,#080d21)!important}
+.moon-disc{background:radial-gradient(circle at 30% 28%,#fff8df 0 12%,#dce1ec 42%,#9ba9c5 74%,#596987 100%)!important;box-shadow:inset -8px -3px 14px rgba(0,0,0,.52),0 0 16px rgba(230,235,255,.34)!important}
+.moon-disc:before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 35%,rgba(100,111,135,.2) 0 5%,transparent 6%),radial-gradient(circle at 65% 25%,rgba(80,91,117,.2) 0 7%,transparent 8%),radial-gradient(circle at 57% 68%,rgba(90,102,128,.22) 0 9%,transparent 10%),radial-gradient(circle at 25% 72%,rgba(95,105,130,.18) 0 6%,transparent 7%);mix-blend-mode:multiply}
+.forecast-card{box-shadow:0 7px 20px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.05)!important}
+.section{background:linear-gradient(90deg,rgba(89,49,145,.3),rgba(15,92,124,.18),transparent)!important;border-color:rgba(100,155,255,.32)!important}
+button.secondary{background:linear-gradient(135deg,rgba(104,93,177,.32),rgba(35,59,103,.6))!important;border-color:rgba(153,170,255,.52)!important}
+@media(min-width:700px){main{max-width:1120px}.dashboard-top{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;align-items:stretch}.dashboard-top>.hero,.dashboard-top>.decision{margin:8px 0 14px!important}.observatory-strip{grid-template-columns:1fr 1fr!important}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.wide{grid-column:span 4}}
+@media(max-width:420px){header{padding:18px 15px 14px}.astro-banner{height:165px!important}.astro-nav a{font-size:18px!important}.astro-nav a span{font-size:9px!important}.hero{padding:15px!important}.decision{padding:14px!important}.observatory-strip article{min-height:76px}}
+
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
-<header><div><h1>✨ AstroMétéo</h1><p>Ton poste de pilotage pour les nuits d’observation</p></div><span class="pill">BÊTA · 1.3</span></header>
+<header><div><h1>✨ AstroMétéo</h1><p>Ton poste de pilotage pour les nuits d’observation</p></div><span class="pill">BÊTA · 1.4</span></header>
 <div class="astro-banner" aria-hidden="true">
 <svg viewBox="0 0 1200 330" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -109,7 +147,8 @@ footer{text-align:center;color:#99a8ca;font-size:11px;padding:25px 0}
  <a href="#outils">⚒ <span>Outils</span></a>
 </nav>
 <main id="accueil">
-<section class="hero" id="accueil-intro"><div class="eyebrow">Ton assistant d’astrophotographie</div><h2 id="headline">Ta prochaine nuit mérite un bon plan.</h2><p id="placeLine">Site d’observation non défini — active la position GPS ou charge un site enregistré.</p><div class="actions"><button id="locate">📍 Utiliser ma position</button><button class="secondary" id="refresh">Actualiser la météo</button></div><div class="status" id="status" role="status"></div></section>
+<div class="dashboard-top"><section class="hero" id="accueil-intro"><div class="eyebrow">Ton assistant d’astrophotographie</div><h2 id="headline">Ta prochaine nuit mérite un bon plan.</h2><p id="placeLine">Site d’observation non défini — active la position GPS ou charge un site enregistré.</p><div class="actions"><button id="locate">📍 Utiliser ma position</button><button class="secondary" id="refresh">Actualiser la météo</button></div><div class="status" id="status" role="status"></div></section>
+<section class="card wide decision" aria-live="polite"><div class="decision-top"><div><div class="eyebrow">DÉCISION POUR CE SOIR</div><h2 id="decisionTitle">En attente des prévisions</h2></div><div class="decision-score" id="decisionScore">—<small>/100</small></div></div><p id="decisionAdvice">La météo sera analysée pour déterminer si une session vaut la peine.</p><div class="decision-meta"><span id="decisionWindow">Meilleure fenêtre : —</span><span id="decisionConfidence">Fiabilité : à déterminer</span></div></section></div>
 <section class="observatory-strip" aria-label="Mon observatoire">
  <article class="observatory-instrument">
   <div class="scope-art s50-art"><svg viewBox="0 0 90 72" aria-hidden="true"><rect x="18" y="13" width="48" height="43" rx="9" fill="#222b51" stroke="#9e8cff" stroke-width="2"/><rect x="27" y="20" width="30" height="28" rx="5" fill="#111a37" stroke="#74e6ef"/><circle cx="42" cy="34" r="7" fill="#75d9f3" opacity=".8"/><path d="M42 56v10M27 66h31" stroke="#a8b8e9" stroke-width="4" stroke-linecap="round"/></svg></div>
@@ -120,7 +159,7 @@ footer{text-align:center;color:#99a8ca;font-size:11px;padding:25px 0}
   <div><span>BANDE ÉTROITE SHO</span><strong>Draco SHO</strong><small>Hα · OIII · SII</small></div>
  </article>
 </section>
-<section class="card wide decision" aria-live="polite"><div class="decision-top"><div><div class="eyebrow">DÉCISION POUR CE SOIR</div><h2 id="decisionTitle">En attente des prévisions</h2></div><div class="decision-score" id="decisionScore">—<small>/100</small></div></div><p id="decisionAdvice">La météo sera analysée pour déterminer si une session vaut la peine.</p><div class="decision-meta"><span id="decisionWindow">Meilleure fenêtre : —</span><span id="decisionConfidence">Fiabilité : à déterminer</span></div></section>
+
 <div class="grid">
  <article class="card"><h3>NUAGES TOTAUX</h3><div class="big" id="cloud">—</div><div class="sub" id="cloudDetail">Prévision horaire</div></article>
  <article class="card"><h3>TEMPÉRATURE</h3><div class="big" id="temp">—</div><div class="sub" id="feels">Air extérieur</div></article>

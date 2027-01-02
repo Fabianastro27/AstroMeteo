@@ -16,6 +16,7 @@ main{max-width:760px;margin:auto;padding:0 14px 40px}.hero{position:relative;ove
 input,select{width:100%;background:#101a37;border:1px solid rgba(144,174,229,.4);border-radius:11px;color:var(--text);padding:11px;font-size:15px;margin:5px 0 9px}label{font-size:12px;color:#c5cde5}.site{display:flex;align-items:center;gap:8px}.site button{white-space:nowrap}.notice{color:var(--muted);font-size:12px;margin:12px 3px}.status{font-size:13px;color:var(--gold);min-height:18px}.target{padding:11px 0;border-bottom:1px solid rgba(146,169,218,.17)}.target:last-child{border:0}#lightMap{height:360px;border-radius:15px;border:1px solid rgba(144,174,229,.4);overflow:hidden;margin:10px 0}.maphelp{font-size:12px;color:var(--muted);margin:8px 0}.site-row{padding:9px 0;border-bottom:1px solid rgba(146,169,218,.17);display:flex;justify-content:space-between;gap:8px;align-items:center}.site-row button{padding:7px 9px;font-size:12px}.target strong{display:block;color:#f6f1ff}.target small{color:#bac6e2}
 .forecast-card{border-left:4px solid #ff8fa8;background:linear-gradient(145deg,rgba(68,39,75,.62),rgba(24,31,65,.98))}.forecast-card.forecast-mid{border-left-color:#ffd477;background:linear-gradient(145deg,rgba(83,66,47,.42),rgba(24,31,65,.98))}.forecast-card.forecast-good{border-left-color:#75e6b5;background:linear-gradient(145deg,rgba(30,81,78,.48),rgba(24,31,65,.98))}.forecast-card.forecast-good .score{color:#75e6b5}.forecast-card.forecast-mid .score{color:#ffd477}.forecast-card.forecast-poor .score{color:#ff9caf}
 @media(hover:hover){.card{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}.card:hover{transform:translateY(-2px);border-color:rgba(151,183,255,.48);box-shadow:0 12px 26px rgba(0,0,0,.17)}button{transition:filter .18s ease,transform .18s ease}button:hover{filter:brightness(1.08);transform:translateY(-1px)}}
+.astro-banner{height:180px;margin:0 14px 14px;max-width:732px;position:relative;overflow:hidden;border-radius:22px;border:1px solid rgba(147,171,255,.35);box-shadow:0 12px 30px rgba(0,0,0,.24);background:#12173b}.astro-banner svg{width:100%;height:100%;display:block}.banner-caption{position:absolute;left:18px;bottom:13px;font-size:15px;font-weight:750;letter-spacing:.5px;color:#f8eaff;text-shadow:0 2px 10px #080d27}.banner-caption span{color:#ffd58b;margin:0 5px}.hero{background:linear-gradient(125deg,rgba(72,63,132,.92),rgba(22,70,100,.94) 58%,rgba(20,36,68,.97));}.hero:after{font-size:0}.hero .eyebrow{font-size:12px}.card{backdrop-filter:blur(8px)}.section{display:flex;align-items:center;gap:8px}.forecast-card{position:relative;overflow:hidden}.forecast-card:after{content:"";position:absolute;right:-30px;top:-35px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.035);pointer-events:none}@media(min-width:560px){.astro-banner{height:230px;margin-left:auto;margin-right:auto}}@media(max-width:420px){.astro-banner{height:145px;margin-left:10px;margin-right:10px;border-radius:18px}}
 footer{text-align:center;color:#99a8ca;font-size:11px;padding:25px 0}
 @media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.wide{grid-column:span 3}.hero{padding:24px}}
 </style>
@@ -23,6 +24,35 @@ footer{text-align:center;color:#99a8ca;font-size:11px;padding:25px 0}
 </head>
 <body>
 <header><div><h1>✨ AstroMétéo</h1><p>Ton poste de pilotage pour les nuits d’observation</p></div><span class="pill">BÊTA · 0.1</span></header>
+<div class="astro-banner" aria-hidden="true">
+<svg viewBox="0 0 1200 330" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="sky" x2="1" y2="1"><stop stop-color="#11133d"/><stop offset=".48" stop-color="#34205d"/><stop offset="1" stop-color="#063b59"/></linearGradient>
+ <radialGradient id="nebula"><stop stop-color="#ff9b9b" stop-opacity=".85"/><stop offset=".38" stop-color="#d34eae" stop-opacity=".48"/><stop offset="1" stop-color="#6b4fe0" stop-opacity="0"/></radialGradient>
+ <radialGradient id="cyan"><stop stop-color="#67eaff" stop-opacity=".5"/><stop offset="1" stop-color="#36a9e8" stop-opacity="0"/></radialGradient>
+ <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#27345f"/><stop offset="1" stop-color="#080f28"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="13"/></filter>
+</defs>
+<rect width="1200" height="330" fill="url(#sky)"/>
+<ellipse cx="820" cy="105" rx="340" ry="180" fill="url(#nebula)" filter="url(#glow)"/>
+<ellipse cx="1000" cy="100" rx="230" ry="170" fill="url(#cyan)"/>
+<path d="M470 0 Q640 90 730 0 Q850 120 1020 15 Q900 170 700 170 Q560 150 470 0" fill="#d55ab8" opacity=".14"/>
+<path d="M630 0 Q760 70 900 0 Q1040 100 1200 30" fill="none" stroke="#a57bff" stroke-width="24" opacity=".13"/>
+<g fill="#fff"><circle cx="70" cy="48" r="2"/><circle cx="140" cy="115" r="1.5"/><circle cx="235" cy="38" r="2"/><circle cx="330" cy="88" r="1.4"/><circle cx="420" cy="30" r="1.6"/><circle cx="535" cy="130" r="1.5"/><circle cx="650" cy="43" r="2"/><circle cx="735" cy="90" r="1.6"/><circle cx="870" cy="35" r="2"/><circle cx="960" cy="145" r="1.5"/><circle cx="1090" cy="54" r="2"/><circle cx="1150" cy="125" r="1.5"/></g>
+<g stroke="#d7e9ff" stroke-width="1.5" opacity=".75"><path d="M70 38v20M60 48h20M235 28v20M225 38h20M870 25v20M860 35h20"/></g>
+<path d="M0 260 Q170 210 310 258 T600 250 T890 245 T1200 240 V330 H0Z" fill="url(#hill)"/>
+<path d="M0 290 Q160 240 300 285 T600 278 T900 267 T1200 270 V330 H0Z" fill="#080f25"/>
+<g transform="translate(1010 128)" stroke="#b7c8f2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+ <path d="M-70 0 L40 -34 L65 -5 L-50 30Z" fill="#1b2849" stroke="#8bd9f4"/>
+ <path d="M-47 24 L-60 150 M-5 15 L15 150 M38 0 L75 150" stroke-width="6"/>
+ <path d="M-60 150H75" stroke-width="5"/>
+ <path d="M-72 -2L-90 -10" stroke="#ff9aab" stroke-width="5"/>
+ <circle cx="-10" cy="15" r="7" fill="#ffb5ce" stroke="none"/>
+</g>
+<path d="M0 300 Q160 275 310 302 T620 300 T920 293 T1200 302" fill="none" stroke="#7d83d9" stroke-width="2" opacity=".55"/>
+</svg>
+<div class="banner-caption"><span>✦</span> Le ciel nous attend <span>✧</span></div>
+</div>
 <main>
 <section class="hero"><div class="eyebrow">Ton assistant d’astrophotographie</div><h2 id="headline">Ta prochaine nuit mérite un bon plan.</h2><p id="placeLine">Site d’observation non défini — active la position GPS ou charge un site enregistré.</p><div class="actions"><button id="locate">📍 Utiliser ma position</button><button class="secondary" id="refresh">Actualiser la météo</button></div><div class="status" id="status" role="status"></div></section>
 <section class="card wide decision" aria-live="polite"><div class="decision-top"><div><div class="eyebrow">DÉCISION POUR CE SOIR</div><h2 id="decisionTitle">En attente des prévisions</h2></div><div class="decision-score" id="decisionScore">—<small>/100</small></div></div><p id="decisionAdvice">La météo sera analysée pour déterminer si une session vaut la peine.</p><div class="decision-meta"><span id="decisionWindow">Meilleure fenêtre : —</span><span id="decisionConfidence">Fiabilité : à déterminer</span></div></section>

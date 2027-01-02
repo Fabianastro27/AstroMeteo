@@ -62,11 +62,11 @@ input,select{width:100%;background:#0b1c30;border:1px solid #35516c;border-radiu
 <h2 class="section">📌 Sites d’observation</h2><article class="card"><label for="siteName">Nom du site</label><input id="siteName" placeholder="Ex. Jardin, spot campagne"><label for="lat">Latitude</label><input id="lat" inputmode="decimal" placeholder="50.5"><label for="lon">Longitude</label><input id="lon" inputmode="decimal" placeholder="5.5"><div class="actions"><button id="saveSite">Enregistrer le site</button><button class="secondary" id="useSaved">Charger le dernier site</button></div><p class="sub" id="savedInfo">Les sites sont enregistrés sur cet appareil.</p></article>
 <h2 class="section">🌌 Qualité du ciel — comparaison des sites</h2>
 <article class="card wide">
-<p class="sub">Ajoute la valeur SQM de la couche « Sky Brightness » de Light Pollution Map pour chaque site. AstroMétéo convertit cette valeur en classe Bortle indicative et compare tes lieux.</p>
+<p class="sub">Ajoute l’estimation de luminosité du ciel de la couche « Sky Brightness » de Light Pollution Map pour chaque site. Cette valeur modélisée est distincte d’une mesure réelle avec un appareil SQM. AstroMétéo la convertit en classe Bortle indicative et compare tes lieux.</p>
 <div class="metric"><span>Site sélectionné</span><strong id="sqmSiteName">Choisis ou enregistre un site</strong></div>
-<label for="sqmValue">Luminosité du ciel SQM (mag/arcsec²)</label><input id="sqmValue" type="number" min="15" max="22.5" step="0.01" inputmode="decimal" placeholder="Ex. 20.85">
-<label for="sqmSource">Origine de la valeur</label><select id="sqmSource"><option value="Carte Sky Brightness — Light Pollution Map">Carte Sky Brightness — Light Pollution Map</option><option value="Mesure avec un SQM">Mesure avec un SQM</option><option value="Autre source">Autre source</option></select>
-<label for="sqmDate">Année de la donnée / date de mesure</label><input id="sqmDate" placeholder="Ex. 2025 ou 2027-01-01">
+<label for="sqmValue">Valeur SQM estimée (mag/arcsec²)</label><input id="sqmValue" type="number" min="15" max="22.5" step="0.01" inputmode="decimal" placeholder="Ex. 20.85">
+<label for="sqmSource">Origine de la valeur</label><select id="sqmSource"><option value="Estimation satellite — Light Pollution Map / Sky Brightness">Carte Sky Brightness — Light Pollution Map</option><option value="Mesure avec un SQM">Mesure avec un SQM</option><option value="Autre source">Autre source</option></select>
+<label for="sqmDate">Année de la couche / date de mesure réelle</label><input id="sqmDate" placeholder="Ex. 2025 ou 2027-01-01">
 <div class="actions"><button id="saveSqm">Enregistrer la qualité de ce site</button><button class="secondary" id="lookupSqm">Consulter la carte à cet endroit</button></div>
 <p class="sub" id="sqmFeedback">Aucune valeur SQM enregistrée pour le site actif.</p>
 <div id="sqmResult"></div>

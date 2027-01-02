@@ -24,7 +24,7 @@ input,select{width:100%;background:#101a37;border:1px solid rgba(144,174,229,.4)
 .banner-caption{font-size:clamp(12px,2vw,18px)!important;bottom:10px!important}
 .observatory-strip{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin:0 0 10px!important}
 .observatory-strip article{min-height:74px;padding:8px 10px!important;gap:7px!important}
-.observatory-strip article:first-child{display:flex!important}
+.observatory-strip article:first-child{display:flex!important};grid-column:auto!important
 .scope-art{flex-basis:40px!important;width:40px!important;height:42px!important}
 .scope-art svg{width:40px!important;height:40px!important}
 .observatory-strip span{font-size:8px!important;letter-spacing:.7px!important}
@@ -58,7 +58,7 @@ input,select{width:100%;background:#101a37;border:1px solid rgba(144,174,229,.4)
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
-<header><div><h1>✨ AstroMétéo</h1><p>Ton poste de pilotage pour les nuits d’observation</p></div><span class="pill">BÊTA · 0.6</span></header>
+<header><div><h1>✨ AstroMétéo</h1><p>Ton poste de pilotage pour les nuits d’observation</p></div><span class="pill">BÊTA · 0.7</span></header>
 <div class="astro-banner" aria-hidden="true">
 <svg viewBox="0 0 1200 330" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
 <defs>

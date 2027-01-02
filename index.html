@@ -23,7 +23,7 @@ input,select{width:100%;background:#101a37;border:1px solid rgba(144,174,229,.4)
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
-<header><div><h1>✨ AstroMétéo</h1><p>Ton poste de pilotage pour les nuits d’observation</p></div><span class="pill">BÊTA · 0.1</span></header>
+<header><div><h1>✨ AstroMétéo</h1><p>Ton poste de pilotage pour les nuits d’observation</p></div><span class="pill">BÊTA · 0.2</span></header>
 <div class="astro-banner" aria-hidden="true">
 <svg viewBox="0 0 1200 330" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -394,6 +394,30 @@ if('serviceWorker'in navigator)window.addEventListener('load',()=>{initSiteMap()
  }catch(e){
   var status=document.getElementById('status');
   if(status)status.textContent='Impossible de restaurer le site enregistré. Active le GPS ou recharge ton site.';
+ }
+})();
+
+/* Navigation principale : défilement fluide et rubrique active */
+(function(){
+ const links=[...document.querySelectorAll('.astro-nav a')];
+ if(!links.length)return;
+ const pairs=links.map(a=>({a,el:document.querySelector(a.getAttribute('href'))})).filter(x=>x.el);
+ function activate(link){links.forEach(a=>{const on=a===link;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});}
+ links.forEach(a=>a.addEventListener('click',e=>{
+  const target=document.querySelector(a.getAttribute('href'));
+  if(!target)return;
+  e.preventDefault();
+  target.scrollIntoView({behavior:'smooth',block:'start'});
+  activate(a);
+ }));
+ if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{
+   const visible=entries.filter(x=>x.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+   if(!visible)return;
+   const match=pairs.find(x=>x.el===visible.target);
+   if(match)activate(match.a);
+  },{rootMargin:'-18% 0px -65% 0px',threshold:[0,.15,.35,.6]});
+  pairs.forEach(x=>observer.observe(x.el));
  }
 })();
 </script>

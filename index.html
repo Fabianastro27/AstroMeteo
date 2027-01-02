@@ -53,11 +53,11 @@ input,select{width:100%;background:#0b1c30;border:1px solid #35516c;border-radiu
 <div class="grid"><article class="card"><h3>SMART TELESCOPE</h3><strong>Seestar S50</strong><p class="sub">Pour une session simple et polyvalente : nébuleuses, galaxies et amas. AstroMétéo tient compte de ce profil dans les futures recommandations de cibles.</p><span class="tag">Nébuleuses</span><span class="tag">Galaxies</span><span class="tag">Amas</span></article><article class="card"><h3>ASTROPHOTOGRAPHIE</h3><strong>DWARFLAB Draco SHO</strong><p class="sub">Pour privilégier les nébuleuses en émission et les acquisitions SHO. Les cibles compatibles sont signalées dans le catalogue.</p><span class="tag">Hα</span><span class="tag">OIII</span><span class="tag">SII</span></article></div>
 <h2 class="section">🎯 Tes meilleures cibles de la nuit</h2>
 <article class="card wide">
-<p class="sub">Une sélection pratique selon la hauteur au-dessus de l’horizon, la durée de visibilité et la compatibilité avec ton instrument. Ce classement ne prétend pas mesurer la qualité du ciel ni la distance à la Lune.</p>
+<p class="sub">Une sélection pratique selon la meilleure plage continue d’au moins 2 heures, la hauteur de la cible et la proximité de la Lune au fil de cette plage.</p>
 <label for="targetInstrument">Instrument utilisé</label>
 <select id="targetInstrument"><option value="seestar">Seestar S50 — polyvalent</option><option value="draco">DWARFLAB Draco SHO — nébuleuses en émission</option></select>
 <div id="topTargets"><p class="sub">Active la géolocalisation pour calculer les meilleures cibles.</p></div>
-<p class="maphelp">Le classement combine hauteur, durée de visibilité et pénalité indicative liée à la proximité de la Lune au passage au plus haut. La position lunaire est calculée par un modèle simplifié ; l’éclat du ciel, la phase et la distance angulaire réelle restent à vérifier. La compatibilité SHO est indicative.</p>
+<p class="maphelp">Le classement analyse la nuit par pas de 15 minutes et recherche la meilleure plage continue d’au moins 2 heures avec une cible à 25° ou plus. La distance à la Lune est recalculée pendant cette plage avec un modèle orbital simplifié : les résultats restent indicatifs, pas une éphéméride de précision. La compatibilité SHO est indicative.</p>
 </article>
 <h2 class="section">🌌 Catalogue complet — visibilité sur ton site</h2><article class="card"><p class="sub">Hauteur et azimut calculés pour la date et la position sélectionnées. Les cibles sont classées selon leur meilleure hauteur pendant la nuit astronomique.</p><div id="targets"><p class="sub">Active la géolocalisation pour calculer les cibles.</p></div></article>
 <h2 class="section">🌃 Carte des sites et pollution lumineuse</h2>
@@ -195,17 +195,40 @@ const CATALOG=[
 ];
 function siderealDeg(d,lon){const jd=julian(d),T=(jd-2451545)/36525;let gmst=280.46061837+360.98564736629*(jd-2451545)+.000387933*T*T-T*T*T/38710000;return ((gmst+lon)%360+360)%360}
 function horizontal(d,ra,dec,lat,lon){const H=((siderealDeg(d,lon)-ra+540)%360-180)*Math.PI/180,phi=lat*Math.PI/180,delta=dec*Math.PI/180;const sinAlt=Math.sin(phi)*Math.sin(delta)+Math.cos(phi)*Math.cos(delta)*Math.cos(H);const alt=Math.asin(Math.max(-1,Math.min(1,sinAlt)));const az=Math.atan2(Math.sin(H),Math.cos(H)*Math.sin(phi)-Math.tan(delta)*Math.cos(phi))+Math.PI;return {alt:alt*180/Math.PI,az:(az*180/Math.PI)%360}}
-function targetWindow(t,lat,lon){const now=new Date(),start=sunTimes(now,lat,lon).dark||new Date(now.getTime()+3600000),end=sunTimes(new Date(now.getTime()+86400000),lat,lon).dawn||new Date(start.getTime()+8*3600000);let best={alt:-90,at:start,az:0},visible=0;for(let ms=start.getTime();ms<=end.getTime();ms+=15*60000){const d=new Date(ms),p=horizontal(d,t.ra,t.dec,lat,lon);if(p.alt>best.alt)best={alt:p.alt,at:d,az:p.az};if(p.alt>=25)visible++}return {...best,hours:visible*.25}}
+function targetWindow(t,lat,lon){
+ const now=new Date(),start=sunTimes(now,lat,lon).dark||new Date(now.getTime()+3600000),end=sunTimes(new Date(now.getTime()+86400000),lat,lon).dawn||new Date(start.getTime()+8*3600000);
+ const samples=[];let culmination={alt:-90,at:start,az:0};
+ for(let ms=start.getTime();ms<=end.getTime();ms+=15*60000){
+  const d=new Date(ms),p=horizontal(d,t.ra,t.dec,lat,lon);
+  if(p.alt>culmination.alt)culmination={alt:p.alt,at:d,az:p.az};
+  const moon=moonEquatorial(d),sep=angularSeparation(t.ra,t.dec,moon.ra,moon.dec),illum=moonInfo(d).illum;
+  const altitudeScore=Math.max(0,Math.min(1,(p.alt-20)/50))*55;
+  const moonPenaltyValue=moonPenalty(sep,illum);
+  const sampleScore=p.alt>=25?clampScore(altitudeScore+45-moonPenaltyValue):0;
+  samples.push({d,p,sep,score:sampleScore,usable:p.alt>=25});
+ }
+ let best=null,segment=[];
+ const evaluate=arr=>{
+  if(arr.length<8)return;
+  const hours=arr.length*.25,mean=arr.reduce((s,x)=>s+x.score,0)/arr.length;
+  const avgSep=arr.reduce((s,x)=>s+x.sep,0)/arr.length;
+  const durationBonus=Math.min(8,Math.max(0,hours-2)*2);
+  const score=clampScore(mean+durationBonus);
+  if(!best||score>best.score||(score===best.score&&hours>best.hours))
+   best={start:arr[0].d,end:arr[arr.length-1].d,hours,score,avgSep,maxAlt:Math.max(...arr.map(x=>x.p.alt)),az:arr.reduce((s,x)=>s+x.p.az,0)/arr.length};
+ };
+ for(const s of samples){if(s.usable)segment.push(s);else if(segment.length){evaluate(segment);segment=[]}}
+ if(segment.length)evaluate(segment);
+ return {...culmination,window:best};
+}
 function renderTargets(){if(!position)return;
  const rows=CATALOG.map(t=>({...t,...targetWindow(t,position.latitude,position.longitude)}));
  const instrument=$('targetInstrument')?.value||'seestar';
  const eligible=rows.filter(t=>instrument==='seestar'||t.sho);
- const moon=moonInfo(new Date());
- const ranked=eligible.map(t=>{const mp=moonEquatorial(t.at),sep=angularSeparation(t.ra,t.dec,mp.ra,mp.dec),penalty=moonPenalty(sep,moon.illum);const base=clampScore(Math.min(1,Math.max(0,(t.alt+5)/55))*55+Math.min(1,t.hours/4)*45);return {...t,moonSep:sep,moonPenalty:penalty,score:clampScore(base-penalty)}});
- const best=ranked.filter(t=>t.alt>=15&&t.hours>0).sort((a,b)=>b.score-a.score).slice(0,5);
- $('topTargets').innerHTML=best.length?best.map((t,i)=>'<div class="target"><strong>'+(i+1)+'. '+t.id+' — '+t.name+'</strong><small>'+t.type+' · '+(t.sho?'Compatible nébuleuse SHO':'Profil Seestar polyvalent')+'</small><div class="metric"><span>Indice de visibilité corrigé</span><strong>'+t.score+'/100</strong></div><div class="metric"><span>Hauteur maximale</span><strong>'+Math.round(t.alt)+'°</strong></div><div class="metric"><span>Temps au-dessus de 25°</span><strong>'+t.hours.toFixed(1)+' h</strong></div><div class="metric"><span>Écart à la Lune au passage</span><strong>'+Math.round(t.moonSep)+'°</strong></div><div class="metric"><span>Passage au plus haut</span><strong>'+dateAt(t.at)+'</strong></div></div>').join(''):'<p class="sub">Aucune cible de ce profil ne dépasse actuellement 15° de hauteur avec une durée de visibilité exploitable. Essaie l’autre instrument ou consulte le catalogue complet.</p>';
- $('targets').innerHTML=rows.sort((a,b)=>b.alt-a.alt).map(t=>{const fit=t.sho?'Draco SHO · Seestar S50':'Seestar S50';const quality=t.alt<0?'Sous l’horizon':t.alt<20?'Très basse':t.alt<35?'Moyenne':'Bonne hauteur';return '<div class="target"><strong>'+t.id+' — '+t.name+'</strong><small>'+t.type+' · '+fit+'</small><div class="metric"><span>Hauteur max. cette nuit</span><strong>'+Math.round(t.alt)+'° · '+quality+'</strong></div><div class="metric"><span>Azimut au maximum</span><strong>'+Math.round(t.az)+'°</strong></div><div class="metric"><span>Meilleur passage estimé</span><strong>'+dateAt(t.at)+'</strong></div><div class="metric"><span>Temps au-dessus de 25°</span><strong>'+t.hours.toFixed(1)+' h</strong></div></div>'}).join('')}
-function explainGeoError(e){if(!window.isSecureContext)return 'La géolocalisation exige une connexion HTTPS. Ouvre AstroMétéo dans Safari via son adresse https://.';if(e.code===1)return 'Autorisation de localisation refusée. Sur iPhone : Réglages > Confidentialité et sécurité > Service de localisation > Safari (ou le navigateur utilisé) > Lorsque l’app est active. Vérifie aussi les réglages du site dans Safari.';if(e.code===2)return 'Position indisponible. Active le GPS et vérifie que le Service de localisation de l’iPhone est activé.';if(e.code===3)return 'Le GPS met trop de temps à répondre. Essaie près d’une fenêtre, avec le Wi‑Fi et le réseau mobile activés.';return 'Erreur GPS : '+(e.message||'cause inconnue')+'. Vérifie les autorisations de localisation de Safari.'}
+ const ranked=eligible.filter(t=>t.window&&t.window.hours>=2).sort((a,b)=>b.window.score-a.window.score||b.window.hours-a.window.hours);
+ const best=ranked.slice(0,5);
+ $('topTargets').innerHTML=best.length?best.map((t,i)=>'<div class="target"><strong>'+(i+1)+'. '+t.id+' — '+t.name+'</strong><small>'+t.type+' · '+(t.sho?'Compatible nébuleuse SHO':'Profil Seestar polyvalent')+'</small><div class="metric"><span>Indice de session estimé</span><strong>'+t.window.score+'/100</strong></div><div class="metric"><span>Meilleure plage conseillée</span><strong>'+dateAt(t.window.start)+' – '+dateAt(t.window.end)+'</strong></div><div class="metric"><span>Durée exploitable</span><strong>'+t.window.hours.toFixed(1)+' h</strong></div><div class="metric"><span>Hauteur moyenne sur la plage</span><strong>'+Math.round(t.window.maxAlt)+'° max.</strong></div><div class="metric"><span>Écart moyen à la Lune</span><strong>'+Math.round(t.window.avgSep)+'°</strong></div><div class="metric"><span>Passage au plus haut</span><strong>'+dateAt(t.at)+'</strong></div></div>').join(''):'<p class="sub">Aucune cible ne dispose d’une plage continue d’au moins 2 heures au-dessus de 25° pendant la nuit astronomique. Consulte le catalogue complet ou essaie l’autre instrument.</p>';
+ $('targets').innerHTML=rows.sort((a,b)=>b.alt-a.alt).map(t=>{const fit=t.sho?'Draco SHO · Seestar S50':'Seestar S50';const quality=t.alt<0?'Sous l’horizon':t.alt<20?'Très basse':t.alt<35?'Moyenne':'Bonne hauteur';return '<div class="target"><strong>'+t.id+' — '+t.name+'</strong><small>'+t.type+' · '+fit+'</small><div class="metric"><span>Hauteur max. cette nuit</span><strong>'+Math.round(t.alt)+'° · '+quality+'</strong></div><div class="metric"><span>Azimut au maximum</span><strong>'+Math.round(t.az)+'°</strong></div><div class="metric"><span>Meilleur passage estimé</span><strong>'+dateAt(t.at)+'</strong></div><div class="metric"><span>Plage exploitable (≥25°)</span><strong>'+(t.window?t.window.hours.toFixed(1)+' h · '+dateAt(t.window.start)+'–'+dateAt(t.window.end):'Moins de 2 h')+'</strong></div></div>'}).join('')}\nfunction explainGeoError(e){if(!window.isSecureContext)return 'La géolocalisation exige une connexion HTTPS. Ouvre AstroMétéo dans Safari via son adresse https://.';if(e.code===1)return 'Autorisation de localisation refusée. Sur iPhone : Réglages > Confidentialité et sécurité > Service de localisation > Safari (ou le navigateur utilisé) > Lorsque l’app est active. Vérifie aussi les réglages du site dans Safari.';if(e.code===2)return 'Position indisponible. Active le GPS et vérifie que le Service de localisation de l’iPhone est activé.';if(e.code===3)return 'Le GPS met trop de temps à répondre. Essaie près d’une fenêtre, avec le Wi‑Fi et le réseau mobile activés.';return 'Erreur GPS : '+(e.message||'cause inconnue')+'. Vérifie les autorisations de localisation de Safari.'}
 function requestGps(){if(!navigator.geolocation){setStatus('Ce navigateur ne donne pas accès à la géolocalisation. Ouvre AstroMétéo dans Safari.');return}if(!window.isSecureContext){setStatus('La localisation nécessite HTTPS. Ouvre https://fabianastro27.github.io/AstroMeteo/ dans Safari.');return}setStatus('Recherche de ta position GPS… Autorise la demande si iOS te le propose.');navigator.geolocation.getCurrentPosition(p=>{applyPosition(p.coords.latitude,p.coords.longitude,'Position GPS');setStatus('Position GPS trouvée avec une précision d’environ '+Math.round(p.coords.accuracy)+' mètres.')},e=>setStatus(explainGeoError(e)),{enableHighAccuracy:false,maximumAge:60000,timeout:25000})}
 
 $('refresh').onclick=loadWeather;\n$('targetInstrument').onchange=renderTargets;

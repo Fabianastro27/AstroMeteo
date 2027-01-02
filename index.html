@@ -258,6 +258,16 @@ if('serviceWorker'in navigator)window.addEventListener('load',()=>{initSiteMap()
 
 <script>
 (function(){
+ window.addEventListener('error',function(e){
+  var s=document.getElementById('status');
+  if(s)s.textContent='Erreur JavaScript : '+(e.message||'inconnue')+(e.lineno?' · ligne '+e.lineno:'');
+ });
+ window.addEventListener('unhandledrejection',function(e){
+  var s=document.getElementById('status');
+  if(s)s.textContent='Erreur de chargement : '+(e.reason&&e.reason.message?e.reason.message:String(e.reason));
+ });
+})();
+(function(){
   function gpsFromButton(){
     var status=document.getElementById('status');
     function say(message){if(status)status.textContent=message;}

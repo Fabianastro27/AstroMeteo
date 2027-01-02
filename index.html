@@ -250,11 +250,100 @@ header .pill{flex:0 0 auto!important;white-space:nowrap!important;max-width:none
   .grid>article.card:has(#rain) .sub{grid-column:1;grid-row:2;margin-top:3px!important}
 }
 
+
+/* BÊTA 1.8 — tableau de bord fidèle à la maquette AstroMétéo */
+:root{--bg:#030817;--panel:#0d1837;--cyan:#51dfff;--pink:#ff4d9d;--gold:#ffda79}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 50% 0%,rgba(97,46,149,.24),transparent 34%),radial-gradient(ellipse at 92% 38%,rgba(0,157,211,.12),transparent 30%),#030817}
+header{max-width:1220px!important;padding:16px 22px 10px!important}
+header h1{font-size:clamp(29px,4.2vw,43px)!important}
+header p{font-size:14px!important}
+.astro-banner{max-width:1220px!important;height:clamp(155px,21vw,245px)!important;position:relative!important;background:radial-gradient(ellipse at 67% 30%,rgba(255,131,195,.8),transparent 13%),radial-gradient(ellipse at 63% 28%,rgba(145,76,220,.5),transparent 32%),radial-gradient(ellipse at 35% 12%,rgba(52,104,210,.35),transparent 34%),linear-gradient(180deg,#070d29 0%,#1a1644 54%,#08162c 100%)!important}
+.astro-banner:before{content:"";position:absolute;inset:0;background-image:radial-gradient(2px 2px at 8% 18%,#fff,transparent),radial-gradient(1.5px 1.5px at 17% 48%,#fff,transparent),radial-gradient(2px 2px at 29% 21%,#fff,transparent),radial-gradient(1px 1px at 42% 67%,#fff,transparent),radial-gradient(2px 2px at 54% 17%,#fff,transparent),radial-gradient(1.5px 1.5px at 75% 48%,#fff,transparent),radial-gradient(2px 2px at 89% 19%,#fff,transparent),radial-gradient(1px 1px at 95% 70%,#fff,transparent);opacity:.9;pointer-events:none}
+.astro-banner svg{opacity:.9;filter:saturate(1.35) contrast(1.12)!important}
+.banner-caption{font-size:clamp(13px,1.8vw,19px)!important;letter-spacing:2.4px!important}
+.astro-nav{max-width:1220px!important;margin-bottom:14px!important;border-radius:0 0 16px 16px!important;background:rgba(3,8,24,.97)!important;border-color:rgba(73,177,255,.52)!important}
+.astro-nav a{font-size:clamp(18px,2vw,24px)!important}
+main{max-width:1220px!important;padding:0 16px 42px!important}
+.dashboard-top{grid-template-columns:1.15fr .85fr!important;gap:12px!important;margin-bottom:12px!important}
+.dashboard-top>.hero,.dashboard-top>.decision{height:100%!important;margin:0!important;padding:18px!important;border-radius:18px!important}
+.dashboard-top .hero{background:linear-gradient(135deg,rgba(8,38,78,.98),rgba(9,53,85,.95) 55%,rgba(22,28,69,.98))!important;border:1px solid #35caff!important}
+.dashboard-top .hero .eyebrow{color:#ffdc8a!important}
+.dashboard-top .hero h2{font-size:clamp(20px,2.1vw,27px)!important}
+.dashboard-top .decision{background:radial-gradient(circle at 88% 55%,rgba(255,55,126,.32),transparent 31%),linear-gradient(125deg,#32103b,#19183f 62%,#0d294b)!important;border:1px solid #f04ca0!important}
+.dashboard-top .decision h2{font-size:clamp(18px,1.8vw,23px)!important}
+.decision-score{width:90px!important;height:90px!important;flex-basis:90px!important;border-width:7px!important;font-size:30px!important}
+.observatory-strip{grid-template-columns:1fr 1fr!important;gap:10px!important;margin:0 0 12px!important}
+.observatory-strip article{min-height:100px!important;padding:12px 15px!important;border-radius:16px!important}
+.scope-art{flex-basis:76px!important;width:76px!important;height:70px!important}
+.scope-art svg{width:70px!important;height:64px!important}
+.observatory-strip span{font-size:10px!important}
+.observatory-strip strong{font-size:18px!important}
+.observatory-strip small{font-size:11px!important}
+.grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:9px!important}
+.grid>.card{padding:13px!important;border-radius:15px!important;min-width:0!important}
+.grid>.card:not(.wide){min-height:104px!important}
+.grid>.card h3{font-size:12px!important;letter-spacing:.5px!important}
+.grid>.card .big{font-size:clamp(22px,2.3vw,30px)!important}
+.grid>.card .sub{font-size:10px!important}
+.grid>.moon-card{grid-column:span 2!important;min-height:126px!important;display:flex!important;gap:12px!important;padding:12px!important}
+.grid>.moon-card .moon-visual{flex-basis:78px!important;width:78px!important;height:78px!important}
+.grid>.moon-card .moon-disc{width:74px!important;height:74px!important}
+.grid>.card:has(#low){grid-column:span 2!important}
+.grid>.card:has(#sunset){grid-column:span 3!important}
+.grid>.card:has(#sunset) .metric{font-size:12px}
+#nightForecast{padding:13px!important;background:linear-gradient(145deg,#101d43,#09132e)!important;border-color:rgba(74,169,255,.45)!important}
+#nightForecast>.grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+#nightForecast>.grid>.card{min-height:116px!important;background:linear-gradient(145deg,#111d42,#0b1532)!important}
+#hourlyScores{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important}
+#hourlyScores>.card{min-height:88px!important;text-align:center!important;padding:9px!important}
+#multiDayForecast{display:flex!important;overflow-x:auto!important;gap:8px!important;scroll-snap-type:x mandatory!important;padding:7px 1px 12px!important}
+#multiDayForecast>.card{flex:0 0 132px!important;width:132px!important;min-width:132px!important;max-width:132px!important;scroll-snap-align:start!important;text-align:center!important;padding:10px!important}
+.forecast-card{border:1px solid rgba(255,84,143,.7)!important;border-left-width:1px!important;background:linear-gradient(145deg,#291536,#111b3b)!important}
+.forecast-card.forecast-mid{background:linear-gradient(145deg,#352b2a,#111b3b)!important}
+.forecast-card.forecast-good{background:linear-gradient(145deg,#123b3b,#111b3b)!important}
+.section{margin:15px 0 8px!important;padding:9px 13px!important;font-size:16px!important}
+.card{box-shadow:0 7px 20px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.04)!important}
+@media(max-width:760px){
+ header{padding:13px 13px 9px!important}
+ header h1{font-size:29px!important}
+ header p{font-size:12px!important}
+ header .pill{font-size:10px!important}
+ .astro-banner{height:155px!important}
+ .astro-nav{gap:1px!important;padding:6px 3px!important}
+ .astro-nav a{min-width:0!important;font-size:17px!important;padding:7px 1px!important}
+ .astro-nav a span{font-size:9px!important}
+ main{padding:0 10px 32px!important}
+ .dashboard-top{grid-template-columns:1fr!important;gap:9px!important}
+ .dashboard-top>.hero,.dashboard-top>.decision{padding:14px!important}
+ .dashboard-top .hero h2{font-size:20px!important}
+ .dashboard-top .decision h2{font-size:18px!important}
+ .decision-score{width:76px!important;height:76px!important;flex-basis:76px!important;font-size:25px!important}
+ .observatory-strip{grid-template-columns:1fr 1fr!important;gap:7px!important}
+ .observatory-strip article{min-height:83px!important;padding:8px!important;gap:5px!important}
+ .scope-art{flex-basis:43px!important;width:43px!important;height:48px!important}
+ .scope-art svg{width:43px!important;height:44px!important}
+ .observatory-strip span{font-size:8px!important;letter-spacing:.6px!important}
+ .observatory-strip strong{font-size:13px!important}
+ .observatory-strip small{font-size:9px!important}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .grid>.card{padding:11px!important}
+ .grid>.card:not(.wide){min-height:94px!important}
+ .grid>.card .big{font-size:24px!important}
+ .grid>.moon-card{grid-column:1/-1!important;min-height:102px!important}
+ .grid>.card:has(#low){grid-column:1/-1!important}
+ .grid>.card:has(#sunset){grid-column:1/-1!important}
+ #nightForecast>.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #hourlyScores{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #multiDayForecast>.card{flex-basis:116px!important;width:116px!important;min-width:116px!important;max-width:116px!important}
+ .section{font-size:14px!important}
+}
+
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
-<header><div><h1>✨ AstroMétéo</h1><p>Ton poste de pilotage pour les nuits d’observation</p></div><span class="pill">BÊTA · 1.7</span></header>
+<header><div><h1>✨ AstroMétéo</h1><p>Ton poste de pilotage pour les nuits d’observation</p></div><span class="pill">BÊTA · 1.8</span></header>
 <div class="astro-banner" aria-hidden="true">
 <svg viewBox="0 0 1200 330" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
 <defs>

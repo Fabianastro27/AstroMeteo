@@ -241,11 +241,20 @@ header .pill{flex:0 0 auto!important;white-space:nowrap!important;max-width:none
  #multiDayForecast>.card{flex:0 0 145px!important;width:145px!important;min-width:145px!important;max-width:145px!important}
 }
 
+
+/* BÊTA 1.7 — finition du tableau météo mobile */
+@media(max-width:760px){
+  .grid>article.card:has(#rain){grid-column:1/-1!important;min-height:86px!important;display:grid!important;grid-template-columns:1fr auto!important;grid-template-rows:auto auto!important;align-content:center!important;column-gap:12px!important}
+  .grid>article.card:has(#rain) h3{grid-column:1;grid-row:1;margin:0!important}
+  .grid>article.card:has(#rain) #rain{grid-column:2;grid-row:1/3;align-self:center!important;font-size:clamp(25px,7vw,34px)!important}
+  .grid>article.card:has(#rain) .sub{grid-column:1;grid-row:2;margin-top:3px!important}
+}
+
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
-<header><div><h1>✨ AstroMétéo</h1><p>Ton poste de pilotage pour les nuits d’observation</p></div><span class="pill">BÊTA · 1.5</span></header>
+<header><div><h1>✨ AstroMétéo</h1><p>Ton poste de pilotage pour les nuits d’observation</p></div><span class="pill">BÊTA · 1.7</span></header>
 <div class="astro-banner" aria-hidden="true">
 <svg viewBox="0 0 1200 330" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
 <defs>

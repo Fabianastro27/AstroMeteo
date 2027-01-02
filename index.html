@@ -104,37 +104,54 @@ button.secondary{background:linear-gradient(135deg,rgba(104,93,177,.32),rgba(35,
 @media(min-width:700px){main{max-width:1120px}.dashboard-top{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;align-items:stretch}.dashboard-top>.hero,.dashboard-top>.decision{margin:8px 0 14px!important}.observatory-strip{grid-template-columns:1fr 1fr!important}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.wide{grid-column:span 4}}
 @media(max-width:420px){header{padding:18px 15px 14px}.astro-banner{height:165px!important}.astro-nav a{font-size:18px!important}.astro-nav a span{font-size:9px!important}.hero{padding:15px!important}.decision{padding:14px!important}.observatory-strip article{min-height:76px}}
 
+
+/* BÊTA 1.5 — priorité à la hiérarchie, au réalisme et à la cohérence des scores */
+.astro-banner{height:clamp(170px,29vw,245px)!important;background:#070b20!important}
+.astro-banner svg{width:100%;height:100%;display:block;filter:saturate(1.13) contrast(1.06)}
+.astro-banner:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,8,25,.2),transparent 65%),linear-gradient(0deg,rgba(4,8,25,.45),transparent 45%);pointer-events:none}
+.banner-caption{z-index:2;letter-spacing:2px!important}
+.dashboard-top{display:grid;grid-template-columns:1fr;gap:0}
+.dashboard-top .observatory-strip{order:2}
+.dashboard-top .decision{order:3}
+.dashboard-top .hero{order:1}
+.observatory-strip{grid-template-columns:repeat(2,minmax(0,1fr))!important;margin:0 0 12px!important}
+.observatory-strip article{min-height:96px;padding:12px!important}
+.observatory-strip strong{font-size:15px!important}
+.observatory-strip small{font-size:10px!important}
+.dashboard-top .decision{margin-bottom:12px!important}
+@media(min-width:760px){.dashboard-top{grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}.dashboard-top .hero{grid-column:1;grid-row:1}.dashboard-top .observatory-strip{grid-column:2;grid-row:1;align-self:stretch;margin:8px 0 10px!important;grid-template-columns:1fr!important}.dashboard-top .decision{grid-column:1/-1;grid-row:2}.observatory-strip article{min-height:0}}
+
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
-<header><div><h1>✨ AstroMétéo</h1><p>Ton poste de pilotage pour les nuits d’observation</p></div><span class="pill">BÊTA · 1.4</span></header>
+<header><div><h1>✨ AstroMétéo</h1><p>Ton poste de pilotage pour les nuits d’observation</p></div><span class="pill">BÊTA · 1.5</span></header>
 <div class="astro-banner" aria-hidden="true">
 <svg viewBox="0 0 1200 330" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
 <defs>
- <linearGradient id="sky" x2="1" y2="1"><stop stop-color="#11133d"/><stop offset=".48" stop-color="#34205d"/><stop offset="1" stop-color="#063b59"/></linearGradient>
- <radialGradient id="nebula"><stop stop-color="#ff9b9b" stop-opacity=".85"/><stop offset=".38" stop-color="#d34eae" stop-opacity=".48"/><stop offset="1" stop-color="#6b4fe0" stop-opacity="0"/></radialGradient>
- <radialGradient id="cyan"><stop stop-color="#67eaff" stop-opacity=".5"/><stop offset="1" stop-color="#36a9e8" stop-opacity="0"/></radialGradient>
- <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#27345f"/><stop offset="1" stop-color="#080f28"/></linearGradient>
- <filter id="glow"><feGaussianBlur stdDeviation="13"/></filter>
+ <linearGradient id="sky" x2="0.1" y2="1"><stop stop-color="#050b25"/><stop offset=".5" stop-color="#17123d"/><stop offset="1" stop-color="#122b4a"/></linearGradient>
+ <radialGradient id="galaxy"><stop stop-color="#fff1d2" stop-opacity=".9"/><stop offset=".18" stop-color="#f6a4cf" stop-opacity=".65"/><stop offset=".5" stop-color="#8455c8" stop-opacity=".35"/><stop offset="1" stop-color="#4c3b9b" stop-opacity="0"/></radialGradient>
+ <linearGradient id="milky" x2="1" y2="0"><stop stop-color="#8b6cff" stop-opacity="0"/><stop offset=".38" stop-color="#e4b7f5" stop-opacity=".24"/><stop offset=".58" stop-color="#fff0d4" stop-opacity=".55"/><stop offset=".82" stop-color="#ba82f5" stop-opacity=".22"/><stop offset="1" stop-color="#6b69ff" stop-opacity="0"/></linearGradient>
+ <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#172847"/><stop offset="1" stop-color="#050b1b"/></linearGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
 </defs>
 <rect width="1200" height="330" fill="url(#sky)"/>
-<ellipse cx="820" cy="105" rx="340" ry="180" fill="url(#nebula)" filter="url(#glow)"/>
-<ellipse cx="1000" cy="100" rx="230" ry="170" fill="url(#cyan)"/>
-<path d="M470 0 Q640 90 730 0 Q850 120 1020 15 Q900 170 700 170 Q560 150 470 0" fill="#d55ab8" opacity=".14"/>
-<path d="M630 0 Q760 70 900 0 Q1040 100 1200 30" fill="none" stroke="#a57bff" stroke-width="24" opacity=".13"/>
-<g fill="#fff"><circle cx="70" cy="48" r="2"/><circle cx="140" cy="115" r="1.5"/><circle cx="235" cy="38" r="2"/><circle cx="330" cy="88" r="1.4"/><circle cx="420" cy="30" r="1.6"/><circle cx="535" cy="130" r="1.5"/><circle cx="650" cy="43" r="2"/><circle cx="735" cy="90" r="1.6"/><circle cx="870" cy="35" r="2"/><circle cx="960" cy="145" r="1.5"/><circle cx="1090" cy="54" r="2"/><circle cx="1150" cy="125" r="1.5"/></g>
-<g stroke="#d7e9ff" stroke-width="1.5" opacity=".75"><path d="M70 38v20M60 48h20M235 28v20M225 38h20M870 25v20M860 35h20"/></g>
-<path d="M0 260 Q170 210 310 258 T600 250 T890 245 T1200 240 V330 H0Z" fill="url(#hill)"/>
-<path d="M0 290 Q160 240 300 285 T600 278 T900 267 T1200 270 V330 H0Z" fill="#080f25"/>
-<g transform="translate(1010 128)" stroke="#b7c8f2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none">
- <path d="M-70 0 L40 -34 L65 -5 L-50 30Z" fill="#1b2849" stroke="#8bd9f4"/>
- <path d="M-47 24 L-60 150 M-5 15 L15 150 M38 0 L75 150" stroke-width="6"/>
- <path d="M-60 150H75" stroke-width="5"/>
- <path d="M-72 -2L-90 -10" stroke="#ff9aab" stroke-width="5"/>
- <circle cx="-10" cy="15" r="7" fill="#ffb5ce" stroke="none"/>
+<ellipse cx="720" cy="112" rx="480" ry="155" fill="url(#galaxy)" transform="rotate(-18 720 112)" filter="url(#soft)"/>
+<path d="M260 0 Q470 28 620 0 T1020 15 Q900 120 720 170 Q560 205 360 120Z" fill="url(#milky)" opacity=".8"/>
+<path d="M340 0 Q510 65 640 30 T1050 0" fill="none" stroke="#f3d9ff" stroke-width="42" opacity=".09" filter="url(#soft)"/>
+<g fill="#fff"><circle cx="45" cy="45" r="2"/><circle cx="125" cy="110" r="1.5"/><circle cx="215" cy="28" r="2"/><circle cx="315" cy="88" r="1.3"/><circle cx="405" cy="35" r="1.7"/><circle cx="520" cy="122" r="1.4"/><circle cx="610" cy="48" r="2"/><circle cx="710" cy="30" r="1.6"/><circle cx="820" cy="105" r="1.7"/><circle cx="920" cy="38" r="2"/><circle cx="1050" cy="88" r="1.5"/><circle cx="1140" cy="32" r="2"/><circle cx="100" cy="190" r="1.2"/><circle cx="460" cy="180" r="1.2"/><circle cx="770" cy="180" r="1.2"/></g>
+<path d="M0 245 Q180 208 340 248 T660 242 T960 235 T1200 244 V330 H0Z" fill="url(#hill)"/>
+<path d="M0 275 Q150 238 285 278 T560 270 T850 260 T1200 275 V330 H0Z" fill="#050a18"/>
+<g fill="#07101d"><path d="M0 280l28-52 18 52 24-37 18 37 25-64 25 64 22-38 18 38v50H0z"/><path d="M820 276l26-60 20 60 24-42 20 42 25-73 26 73 18-34 18 34v54H820z"/><path d="M1030 280l26-55 18 55 24-38 20 38 25-67 24 67 18-35 15 35v50h-170z"/></g>
+<g transform="translate(960 115)" stroke-linejoin="round">
+ <path d="M-65 5L65 -30L91 -7L-42 36Z" fill="#263650" stroke="#c6eaff" stroke-width="7"/>
+ <path d="M-54 18L-72 153M-3 6L10 153M73 -8L98 153" stroke="#a9c8ef" stroke-width="7" stroke-linecap="round"/>
+ <path d="M-72 153H98" stroke="#9ebbe3" stroke-width="6"/>
+ <path d="M-65 5L-89 -5" stroke="#ff668b" stroke-width="6"/>
+ <circle cx="5" cy="7" r="7" fill="#ffb5d1"/>
+ <path d="M-6 153L-35 193M40 153L65 193M-35 193H65" stroke="#9ebbe3" stroke-width="6" stroke-linecap="round"/>
 </g>
-<path d="M0 300 Q160 275 310 302 T620 300 T920 293 T1200 302" fill="none" stroke="#7d83d9" stroke-width="2" opacity=".55"/>
+<path d="M0 300 Q160 280 310 302 T620 300 T920 293 T1200 302" fill="none" stroke="#6176bb" stroke-width="2" opacity=".6"/>
 </svg>
 <div class="banner-caption"><span>✦</span> Le ciel nous attend <span>✧</span></div>
 </div>
@@ -148,7 +165,7 @@ button.secondary{background:linear-gradient(135deg,rgba(104,93,177,.32),rgba(35,
 </nav>
 <main id="accueil">
 <div class="dashboard-top"><section class="hero" id="accueil-intro"><div class="eyebrow">Ton assistant d’astrophotographie</div><h2 id="headline">Ta prochaine nuit mérite un bon plan.</h2><p id="placeLine">Site d’observation non défini — active la position GPS ou charge un site enregistré.</p><div class="actions"><button id="locate">📍 Utiliser ma position</button><button class="secondary" id="refresh">Actualiser la météo</button></div><div class="status" id="status" role="status"></div></section>
-<section class="card wide decision" aria-live="polite"><div class="decision-top"><div><div class="eyebrow">DÉCISION POUR CE SOIR</div><h2 id="decisionTitle">En attente des prévisions</h2></div><div class="decision-score" id="decisionScore">—<small>/100</small></div></div><p id="decisionAdvice">La météo sera analysée pour déterminer si une session vaut la peine.</p><div class="decision-meta"><span id="decisionWindow">Meilleure fenêtre : —</span><span id="decisionConfidence">Fiabilité : à déterminer</span></div></section></div>
+<section class="card wide decision" aria-live="polite"><div class="decision-top"><div><div class="eyebrow">DÉCISION POUR CE SOIR</div><h2 id="decisionTitle">En attente des prévisions</h2></div><div class="decision-score" id="decisionScore">—<small>/100</small></div></div><p id="decisionAdvice">La météo sera analysée pour déterminer si une session vaut la peine.</p><div class="decision-meta"><span id="decisionWindow">Meilleure fenêtre : —</span><span id="decisionConfidence">Fiabilité : à déterminer</span></div></section>
 <section class="observatory-strip" aria-label="Mon observatoire">
  <article class="observatory-instrument">
   <div class="scope-art s50-art"><svg viewBox="0 0 90 72" aria-hidden="true"><rect x="18" y="13" width="48" height="43" rx="9" fill="#222b51" stroke="#9e8cff" stroke-width="2"/><rect x="27" y="20" width="30" height="28" rx="5" fill="#111a37" stroke="#74e6ef"/><circle cx="42" cy="34" r="7" fill="#75d9f3" opacity=".8"/><path d="M42 56v10M27 66h31" stroke="#a8b8e9" stroke-width="4" stroke-linecap="round"/></svg></div>
@@ -158,7 +175,8 @@ button.secondary{background:linear-gradient(135deg,rgba(104,93,177,.32),rgba(35,
   <div class="scope-art draco-art"><svg viewBox="0 0 100 72" aria-hidden="true"><path d="M14 25L72 14Q80 14 82 22L86 39Q87 46 79 48L20 58Q12 59 10 51L7 35Q6 28 14 25Z" fill="#d9e8f7" stroke="#9e8cff" stroke-width="2"/><path d="M21 29L70 20L76 42L24 51Z" fill="#23345d"/><circle cx="78" cy="31" r="9" fill="#6de5ee" opacity=".8"/><path d="M46 51L40 66M62 48L70 65M33 66h44" stroke="#aebfe8" stroke-width="4" stroke-linecap="round"/></svg></div>
   <div><span>BANDE ÉTROITE SHO</span><strong>Draco SHO</strong><small>Hα · OIII · SII</small></div>
  </article>
-</section>
+</section></div>
+
 
 <div class="grid">
  <article class="card"><h3>NUAGES TOTAUX</h3><div class="big" id="cloud">—</div><div class="sub" id="cloudDetail">Prévision horaire</div></article>
@@ -288,7 +306,7 @@ function moonPenalty(separation,illum){
 function sunTimes(date,lat,lon){const day=new Date(date);day.setHours(12,0,0,0);const n=Math.floor((Date.UTC(day.getFullYear(),day.getMonth(),day.getDate())-Date.UTC(day.getFullYear(),0,0))/86400000);function calc(alt,evening){const lng=lon/15,t=n+((6-lng)/24),M=.9856*t-3.289,L=(M+1.916*Math.sin(M*Math.PI/180)+.020*Math.sin(2*M*Math.PI/180)+282.634+360)%360,RA=(Math.atan(.91764*Math.tan(L*Math.PI/180))*180/Math.PI+360)%360;let Lq=Math.floor(L/90)*90,RAq=Math.floor(RA/90)*90;const ra=(RA+Lq-RAq)/15,sinDec=.39782*Math.sin(L*Math.PI/180),cosDec=Math.cos(Math.asin(sinDec)),cosH=(Math.sin(alt*Math.PI/180)-sinDec*Math.sin(lat*Math.PI/180))/(cosDec*Math.cos(lat*Math.PI/180));if(cosH>1||cosH< -1)return null;let H=(evening?Math.acos(cosH)*180/Math.PI:360-Math.acos(cosH)*180/Math.PI)/15;const T=H+ra-.06571*t-6.622,UT=(T-lng+24)%24;const out=new Date(day);out.setUTCHours(0,0,0,0);out.setTime(out.getTime()+UT*3600000);return out}return {set:calc(-.833,true),dark:calc(-18,true),dawn:calc(-18,false)}}
 function scoreLabel(score){return score>=80?'Excellent':score>=65?'Favorable':score>=45?'Moyen':'Défavorable'}
 function clampScore(n){return Math.max(0,Math.min(100,Math.round(n)))}
-function scoreHour(h,i,moonIllum,instrument='seestar'){const cloud=Number(h.cloud_cover?.[i]??100),wind=Number(h.wind_speed_10m?.[i]??30),gust=Number(h.wind_gusts_10m?.[i]??wind),humidity=Number(h.relative_humidity_2m?.[i]??80),rain=Number(h.precipitation?.[i]??0),visibility=Number(h.visibility?.[i]??0);const cloudScore=100-cloud*.82,windPenalty=Math.min(22,wind*.55+Math.max(0,gust-wind)*.22),humidityPenalty=Math.max(0,humidity-75)*.22,rainPenalty=rain>0.2?Math.min(35,rain*12):0,visibilityPenalty=visibility>0?Math.max(0,8-visibility/2500)*2:0;const lunarWeight=instrument==='draco'?12:27;return {deep:clampScore(cloudScore-moonIllum*lunarWeight-windPenalty-humidityPenalty-rainPenalty-visibilityPenalty),lunar:clampScore(100-cloud*.86-wind*.32-rainPenalty),planet:clampScore(100-cloud*.86-wind*.72-rainPenalty),cloud,wind,humidity,visibility}}
+function scoreHour(h,i,moonIllum,instrument='seestar'){const cloud=Number(h.cloud_cover?.[i]??100),wind=Number(h.wind_speed_10m?.[i]??30),gust=Number(h.wind_gusts_10m?.[i]??wind),humidity=Number(h.relative_humidity_2m?.[i]??80),rain=Number(h.precipitation?.[i]??0),visibility=Number(h.visibility?.[i]??0);const cloudScore=100-cloud,windPenalty=Math.min(22,wind*.55+Math.max(0,gust-wind)*.22),humidityPenalty=Math.max(0,humidity-75)*.22,rainPenalty=rain>0.2?Math.min(35,rain*12):0,visibilityPenalty=visibility>0?Math.max(0,8-visibility/2500)*2:0;const lunarWeight=instrument==='draco'?12:27;return {deep:clampScore(cloudScore-moonIllum*lunarWeight-windPenalty-humidityPenalty-rainPenalty-visibilityPenalty),lunar:clampScore(100-cloud*.86-wind*.32-rainPenalty),planet:clampScore(100-cloud*.86-wind*.72-rainPenalty),cloud,wind,humidity,visibility}}
 function renderNightForecast(h,startIndex){const moon=moonInfo(new Date()).illum,instrument=$('forecastInstrument')?.value||'seestar',rows=[];for(let i=startIndex;i<Math.min(h.time.length,startIndex+12);i++){const s=scoreHour(h,i,moon,instrument);rows.push({time:h.time[i],...s})}if(!rows.length)return;const avg=k=>clampScore(rows.slice(0,4).reduce((a,x)=>a+x[k],0)/Math.min(4,rows.length));const deep=avg('deep'),lunar=avg('lunar'),planet=avg('planet');[['deep',deep],['lunar',lunar],['planet',planet]].forEach(([id,v])=>{$(id+'Score').textContent=v+'/100';$(id+'Label').textContent=scoreLabel(v)});$('deepAdvice').textContent=deep>=65?'Fenêtre potentiellement intéressante · Seestar S50 / Draco SHO':'Attendre une éclaircie plus favorable';const good=rows.filter(x=>x.deep>=60);let windowText='Aucun créneau ≥ 1 h avec un score de 60/100';if(good.length){let best=[good[0]],run=[good[0]];for(let i=1;i<good.length;i++){if(new Date(good[i].time)-new Date(run[run.length-1].time)<=3600000){run.push(good[i])}else{if(run.length>best.length)best=run;run=[good[i]]}}if(run.length>best.length)best=run;if(best.length>=1)windowText=dateAt(best[0].time)+' – '+dateAt(new Date(new Date(best[best.length-1].time).getTime()+3600000))+' (prévision indicative)'}$('bestWindow').textContent=windowText;
  const decisionTitle=deep>=80?'Excellente fenêtre possible':deep>=65?'Une session est envisageable':deep>=45?'Patience : conditions moyennes':'Mieux vaut probablement reporter';
  const decisionAdvice=deep>=80?'Les conditions météo semblent favorables au ciel profond. Prépare une cible et vérifie le ciel réel avant de lancer les poses.':deep>=65?'Une session peut être intéressante, surtout si les éclaircies se confirment. Vérifie les nuages sur place avant de démarrer.':deep>=45?'Les conditions sont mitigées. Garde un œil sur les éclaircies et privilégie une session courte ou flexible.':'Les prévisions sont peu favorables au ciel profond. Inutile de te déplacer pour le moment : surveille une amélioration.';

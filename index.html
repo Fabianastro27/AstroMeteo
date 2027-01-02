@@ -210,12 +210,18 @@ function targetWindow(t,lat,lon){
  let best=null,segment=[];
  const evaluate=arr=>{
   if(arr.length<8)return;
-  const hours=arr.length*.25,mean=arr.reduce((s,x)=>s+x.score,0)/arr.length;
-  const avgSep=arr.reduce((s,x)=>s+x.sep,0)/arr.length;
-  const durationBonus=Math.min(8,Math.max(0,hours-2)*2);
-  const score=clampScore(mean+durationBonus);
-  if(!best||score>best.score||(score===best.score&&hours>best.hours))
-   best={start:arr[0].d,end:arr[arr.length-1].d,hours,score,avgSep,maxAlt:Math.max(...arr.map(x=>x.p.alt)),az:arr.reduce((s,x)=>s+x.p.az,0)/arr.length};
+  for(let first=0;first<=arr.length-8;first++){
+   for(let last=first+7;last<arr.length;last++){
+    const part=arr.slice(first,last+1),hours=part.length*.25;
+    const mean=part.reduce((s,x)=>s+x.score,0)/part.length;
+    const avgSep=part.reduce((s,x)=>s+x.sep,0)/part.length;
+    const avgAlt=part.reduce((s,x)=>s+x.p.alt,0)/part.length;
+    const durationBonus=Math.min(8,Math.max(0,hours-2)*2);
+    const score=clampScore(mean+durationBonus);
+    if(!best||score>best.score||(score===best.score&&hours>best.hours))
+     best={start:part[0].d,end:part[part.length-1].d,hours,score,avgSep,avgAlt,maxAlt:Math.max(...part.map(x=>x.p.alt)),az:part.reduce((s,x)=>s+x.p.az,0)/part.length};
+   }
+  }
  };
  for(const s of samples){if(s.usable)segment.push(s);else if(segment.length){evaluate(segment);segment=[]}}
  if(segment.length)evaluate(segment);
@@ -227,7 +233,7 @@ function renderTargets(){if(!position)return;
  const eligible=rows.filter(t=>instrument==='seestar'||t.sho);
  const ranked=eligible.filter(t=>t.window&&t.window.hours>=2).sort((a,b)=>b.window.score-a.window.score||b.window.hours-a.window.hours);
  const best=ranked.slice(0,5);
- $('topTargets').innerHTML=best.length?best.map((t,i)=>'<div class="target"><strong>'+(i+1)+'. '+t.id+' — '+t.name+'</strong><small>'+t.type+' · '+(t.sho?'Compatible nébuleuse SHO':'Profil Seestar polyvalent')+'</small><div class="metric"><span>Indice de session estimé</span><strong>'+t.window.score+'/100</strong></div><div class="metric"><span>Meilleure plage conseillée</span><strong>'+dateAt(t.window.start)+' – '+dateAt(t.window.end)+'</strong></div><div class="metric"><span>Durée exploitable</span><strong>'+t.window.hours.toFixed(1)+' h</strong></div><div class="metric"><span>Hauteur moyenne sur la plage</span><strong>'+Math.round(t.window.maxAlt)+'° max.</strong></div><div class="metric"><span>Écart moyen à la Lune</span><strong>'+Math.round(t.window.avgSep)+'°</strong></div><div class="metric"><span>Passage au plus haut</span><strong>'+dateAt(t.at)+'</strong></div></div>').join(''):'<p class="sub">Aucune cible ne dispose d’une plage continue d’au moins 2 heures au-dessus de 25° pendant la nuit astronomique. Consulte le catalogue complet ou essaie l’autre instrument.</p>';
+ $('topTargets').innerHTML=best.length?best.map((t,i)=>'<div class="target"><strong>'+(i+1)+'. '+t.id+' — '+t.name+'</strong><small>'+t.type+' · '+(t.sho?'Compatible nébuleuse SHO':'Profil Seestar polyvalent')+'</small><div class="metric"><span>Indice de session estimé</span><strong>'+t.window.score+'/100</strong></div><div class="metric"><span>Meilleure plage conseillée</span><strong>'+dateAt(t.window.start)+' – '+dateAt(t.window.end)+'</strong></div><div class="metric"><span>Durée exploitable</span><strong>'+t.window.hours.toFixed(1)+' h</strong></div><div class="metric"><span>Hauteur moyenne sur la plage</span><strong>'+Math.round(t.window.avgAlt)+'° (max. '+Math.round(t.window.maxAlt)+'°)</strong></div><div class="metric"><span>Écart moyen à la Lune</span><strong>'+Math.round(t.window.avgSep)+'°</strong></div><div class="metric"><span>Passage au plus haut</span><strong>'+dateAt(t.at)+'</strong></div></div>').join(''):'<p class="sub">Aucune cible ne dispose d’une plage continue d’au moins 2 heures au-dessus de 25° pendant la nuit astronomique. Consulte le catalogue complet ou essaie l’autre instrument.</p>';
  $('targets').innerHTML=rows.sort((a,b)=>b.alt-a.alt).map(t=>{const fit=t.sho?'Draco SHO · Seestar S50':'Seestar S50';const quality=t.alt<0?'Sous l’horizon':t.alt<20?'Très basse':t.alt<35?'Moyenne':'Bonne hauteur';return '<div class="target"><strong>'+t.id+' — '+t.name+'</strong><small>'+t.type+' · '+fit+'</small><div class="metric"><span>Hauteur max. cette nuit</span><strong>'+Math.round(t.alt)+'° · '+quality+'</strong></div><div class="metric"><span>Azimut au maximum</span><strong>'+Math.round(t.az)+'°</strong></div><div class="metric"><span>Meilleur passage estimé</span><strong>'+dateAt(t.at)+'</strong></div><div class="metric"><span>Plage exploitable (≥25°)</span><strong>'+(t.window?t.window.hours.toFixed(1)+' h · '+dateAt(t.window.start)+'–'+dateAt(t.window.end):'Moins de 2 h')+'</strong></div></div>'}).join('')}\nfunction explainGeoError(e){if(!window.isSecureContext)return 'La géolocalisation exige une connexion HTTPS. Ouvre AstroMétéo dans Safari via son adresse https://.';if(e.code===1)return 'Autorisation de localisation refusée. Sur iPhone : Réglages > Confidentialité et sécurité > Service de localisation > Safari (ou le navigateur utilisé) > Lorsque l’app est active. Vérifie aussi les réglages du site dans Safari.';if(e.code===2)return 'Position indisponible. Active le GPS et vérifie que le Service de localisation de l’iPhone est activé.';if(e.code===3)return 'Le GPS met trop de temps à répondre. Essaie près d’une fenêtre, avec le Wi‑Fi et le réseau mobile activés.';return 'Erreur GPS : '+(e.message||'cause inconnue')+'. Vérifie les autorisations de localisation de Safari.'}
 function requestGps(){if(!navigator.geolocation){setStatus('Ce navigateur ne donne pas accès à la géolocalisation. Ouvre AstroMétéo dans Safari.');return}if(!window.isSecureContext){setStatus('La localisation nécessite HTTPS. Ouvre https://fabianastro27.github.io/AstroMeteo/ dans Safari.');return}setStatus('Recherche de ta position GPS… Autorise la demande si iOS te le propose.');navigator.geolocation.getCurrentPosition(p=>{applyPosition(p.coords.latitude,p.coords.longitude,'Position GPS');setStatus('Position GPS trouvée avec une précision d’environ '+Math.round(p.coords.accuracy)+' mètres.')},e=>setStatus(explainGeoError(e)),{enableHighAccuracy:false,maximumAge:60000,timeout:25000})}
 

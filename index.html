@@ -296,4 +296,24 @@ if('serviceWorker'in navigator)window.addEventListener('load',()=>{initSiteMap()
   if(mapGps)mapGps.addEventListener('click',gpsFromButton);
 })();
 </script>
+<script>
+/* Restore the last selected observing site so astronomy and weather panels initialize on launch. */
+(function(){
+ try{
+  var saved=JSON.parse(localStorage.getItem('astrometeo-site')||'null');
+  if(!saved){
+   var sites=JSON.parse(localStorage.getItem('astrometeo-sites')||'[]');
+   if(sites.length)saved=sites[0];
+  }
+  if(saved&&Number.isFinite(Number(saved.lat))&&Number.isFinite(Number(saved.lon))&&typeof applyPosition==='function'){
+   var name=saved.name||'Site enregistré';
+   var field=document.getElementById('siteName');if(field)field.value=name;
+   applyPosition(Number(saved.lat),Number(saved.lon),name);
+  }
+ }catch(e){
+  var status=document.getElementById('status');
+  if(status)status.textContent='Impossible de restaurer le site enregistré. Active le GPS ou recharge ton site.';
+ }
+})();
+</script>
 </body></html>
